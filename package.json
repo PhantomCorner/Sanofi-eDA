@@ -1,0 +1,38 @@
+{
+	"name": "lundbeck-brintellix",
+	"version": "1.0.0",
+	"description": "Lundbeck Brintellix Veeva Project",
+	"main": "gulpfile.js",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://Phil-At-Healthy@github.com/HealthyDigital/Lundbeck-Brintellix.git"
+	},
+	"author": "Philben",
+	"license": "ISC",
+	"bugs": {
+		"url": "https://github.com/HealthyDigital/Lundbeck-Brintellix/issues"
+	},
+	"homepage": "https://github.com/HealthyDigital/Lundbeck-Brintellix#readme",
+	"devDependencies": {
+		"fancy-log": "^2.0.0",
+		"fs": "^0.0.1-security",
+		"gulp": "^4.0.2",
+		"gulp-sass": "^5.1.0",
+		"gulp-string-replace": "^1.1.2",
+		"gulp-zip": "^5.1.0",
+		"path": "^0.12.7",
+		"sass": "^1.68.0"
+	},
+	"dependencies": {
+		"del": "^6.1.1",
+		"gulp-filter": "^7.0.0",
+		"gulp-foreach": "^0.1.0",
+		"gulp-image-resize": "^0.13.1",
+		"gulp-print": "^5.0.2",
+		"gulp-rename": "^2.0.0",
+		"gulp-tinypng-compress": "^1.2.5"
+	}
+}
