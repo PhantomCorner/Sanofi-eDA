@@ -16,24 +16,46 @@
 	font-weight: normal;
 	font-style: normal;
 }*/
-.back, .overlay, .request-count:before, form .mail:after, [data-request]:after {
+.back,
+.overlay,
+.request-count:before,
+form .mail:after,
+[data-request]:after {
   background-size: 100% auto;
   background-repeat: no-repeat;
 }
 
-.abs, .btn, .btn-nav,
+.abs,
+.btn,
+.btn-nav,
 .close,
 .back,
 .back-default,
 .btn-ref,
-.bg-toggle, .secondary-nav,
-.subslides, .opensub, .main-menu, .sitemap, .cslb-logo, .overlay,
-.content, .request-count i, .btn-request:after, form .mail:after, .bk-close:before, .overlay .video .close:before, .bk-close:after, .overlay .video .close:after, .bk-close, .overlay .video .close {
+.bg-toggle,
+.secondary-nav,
+.subslides,
+.opensub,
+.main-menu,
+.sitemap,
+.cslb-logo,
+.overlay,
+.content,
+.request-count i,
+.btn-request:after,
+form .mail:after,
+.bk-close:before,
+.overlay .video .close:before,
+.bk-close:after,
+.overlay .video .close:after,
+.bk-close,
+.overlay .video .close {
   position: absolute;
   z-index: 2;
 }
 
-.overlay, body ::-webkit-scrollbar-thumb {
+.overlay,
+body ::-webkit-scrollbar-thumb {
   -webkit-transition: all 0.3s ease-out;
   transition: all 0.3s ease-out;
 }
@@ -43,24 +65,54 @@
   transition-duration: 0.4s;
 }
 
-.btn, .btn-nav,
+.btn,
+.btn-nav,
 .close,
 .back,
 .back-default,
 .btn-ref,
-.bg-toggle, .subslides, .secondary-nav > li, .opensub, .main-menu > li, .notes, .sitemap > li, .overlay [class*=study-link], .overlay [class*=ref-link].pdfs a, .overlay [class*=ref-link], .cslb-logo, .main-content .mat-list > li {
+.bg-toggle,
+.subslides,
+.secondary-nav > li,
+.opensub,
+.main-menu > li,
+.notes,
+.sitemap > li,
+.overlay [class*="study-link"],
+.overlay [class*="ref-link"].pdfs a,
+.overlay [class*="ref-link"],
+.cslb-logo,
+.main-content .mat-list > li {
+  border: 1px solid white;
   background-color: rgba(255, 0, 255, 0.5);
 }
-.disabled.btn, .disabled.btn-nav,
+.disabled.btn,
+.disabled.btn-nav,
 .disabled.close,
 .disabled.back,
 .disabled.back-default,
 .disabled.btn-ref,
-.disabled.bg-toggle, .disabled.subslides, .secondary-nav > li.disabled, .disabled.opensub, .main-menu > li.disabled, .disabled.notes, .sitemap > li.disabled, .overlay .disabled[class*=study-link], .overlay [class*=ref-link].pdfs a.disabled, .overlay .disabled[class*=ref-link], .disabled.cslb-logo, .main-content .mat-list > li.disabled {
+.disabled.bg-toggle,
+.disabled.subslides,
+.secondary-nav > li.disabled,
+.disabled.opensub,
+.main-menu > li.disabled,
+.disabled.notes,
+.sitemap > li.disabled,
+.overlay .disabled[class*="study-link"],
+.overlay [class*="ref-link"].pdfs a.disabled,
+.overlay .disabled[class*="ref-link"],
+.disabled.cslb-logo,
+.main-content .mat-list > li.disabled {
   background-color: rgba(128, 128, 128, 0);
 }
 
-.request-count i, .main-content .action .btn-send, .main-content .action, .main-content .mat-list .title, .main-content .mat-list > li, .main-content .mat-list {
+.request-count i,
+.main-content .action .btn-send,
+.main-content .action,
+.main-content .mat-list .title,
+.main-content .mat-list > li,
+.main-content .mat-list {
   display: -webkit-flex;
   display: flex;
 }
@@ -79,7 +131,8 @@
   border-color: white;
 }
 
-.bk-close, .overlay .video .close {
+.bk-close,
+.overlay .video .close {
   right: 25px;
   top: 95px;
   width: 36px;
@@ -88,7 +141,10 @@
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 50%;
 }
-.bk-close:before, .overlay .video .close:before, .bk-close:after, .overlay .video .close:after {
+.bk-close:before,
+.overlay .video .close:before,
+.bk-close:after,
+.overlay .video .close:after {
   content: "";
   width: 68%;
   height: 1px;
@@ -99,11 +155,13 @@
   margin: auto;
   background-color: white;
 }
-.bk-close:after, .overlay .video .close:after {
+.bk-close:after,
+.overlay .video .close:after {
   transform: rotate(45deg);
   background-color: rgba(255, 255, 255, 0.9);
 }
-.bk-close:before, .overlay .video .close:before {
+.bk-close:before,
+.overlay .video .close:before {
   transform: rotate(-45deg);
   background-color: rgba(255, 255, 255, 0.9);
 }
@@ -159,7 +217,8 @@ html {
   position: relative;
   font-size: 18px;
   line-height: 1.1em;
-  font-family: "Montserrat-Regular", "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
+  font-family: "Montserrat-Regular", "Helvetica Neue", "HelveticaNeue",
+    Helvetica, Arial, sans-serif;
   color: #57575a;
 }
 
@@ -263,7 +322,8 @@ body {
   padding: 7px 20px;
   margin-left: auto;
   text-transform: uppercase;
-  box-shadow: inset 0 0 0 1px white, 0 2px 6px rgba(0, 0, 0, 0.2), 0 1px 2px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 0 0 1px white, 0 2px 6px rgba(0, 0, 0, 0.2),
+    0 1px 2px rgba(0, 0, 0, 0.35);
   cursor: pointer;
 }
 
@@ -343,11 +403,11 @@ body {
   top: 85px;
   right: 28px;
 }
-.overlay [class*=ref-link] {
+.overlay [class*="ref-link"] {
   height: 25px;
   left: 100px;
 }
-.overlay [class*=ref-link].pdfs {
+.overlay [class*="ref-link"].pdfs {
   width: 34px;
   height: auto;
   left: auto;
@@ -355,12 +415,12 @@ body {
   top: 199px;
   background: none;
 }
-.overlay [class*=ref-link].pdfs a {
+.overlay [class*="ref-link"].pdfs a {
   display: block;
   height: 35px;
   margin-bottom: 4px;
 }
-.overlay [class*=study-link] {
+.overlay [class*="study-link"] {
   width: 170px;
   height: 30px;
   top: 190px;
@@ -418,7 +478,8 @@ body {
   left: 660px;
 }
 
-.study-tabs .btn-ref, .study-tabs .bg-toggle {
+.study-tabs .btn-ref,
+.study-tabs .bg-toggle {
   min-width: initial;
   top: 55px;
   right: 102px;
@@ -498,26 +559,24 @@ body {
   z-index: 50;
 }
 .main-menu > li {
-  width: 5%;
+  width: 14%;
   height: 100%;
   position: relative;
 }
 .main-menu > li:first-child {
-  width: 18%;
-  margin-right: 32.25%;
+  width: 6%;
+  margin-left: 5%;
 }
-.main-menu > li:nth-child(2) {
-  width: 14%;
-}
-.main-menu > li:nth-child(3) {
-  width: 11.5%;
-}
-.main-menu > li:nth-child(4) {
-  width: 12.5%;
-}
-.main-menu > li:last-child {
+
+.main-menu > li:nth-child(9) {
   width: 6.6%;
 }
+.main-menu > li:nth-child(10) {
+  width: 6.6%;
+}
+/* .main-menu > li:last-child {
+  width: 6.6%;
+} */
 .main-menu > li.disabled {
   background-color: rgba(255, 255, 255, 0.5);
 }
@@ -689,7 +748,8 @@ input {
 .bk-close.disabled {
   display: none;
 }
-.bk-close:before, .bk-close:after {
+.bk-close:before,
+.bk-close:after {
   background-color: #9b9596;
 }
 
@@ -702,7 +762,9 @@ input {
 .btn.study {
   right: 6.5%;
 }
-.btn.ref, .btn.study-ref, .btn.study {
+.btn.ref,
+.btn.study-ref,
+.btn.study {
   width: 5%;
   height: 6.5%;
   min-width: inherit;
