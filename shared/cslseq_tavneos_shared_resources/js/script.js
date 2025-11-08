@@ -72,7 +72,10 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_25-How-To-Use-Instructions-Step1-Refs",
     "CSLSEQ_Neffy_202511_25-How-To-Use-Instructions-Step2-Refs",
     "CSLSEQ_Neffy_202511_25-How-To-Use-Instructions-Step3-Refs",
-
+    "CSLSEQ_Neffy_202511_26-How-To-Use-Instructions-LRvsRR",
+    "CSLSEQ_Neffy_202511_26-How-To-Use-Instructions-LRvsRR-Refs",
+    "CSLSEQ_Neffy_202511_27-How-To-Use-Instructions-Video",
+    "CSLSEQ_Neffy_202511_27-How-To-Use-Instructions-Video-Refs",
     "CSLSEQ_Neffy_202511_29-Summary-Refs",
   ],
   navigationOverrides = {},
