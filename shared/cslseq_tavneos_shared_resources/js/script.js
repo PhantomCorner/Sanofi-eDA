@@ -69,6 +69,10 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_20-Convenience-Pocket-Sized",
     "CSLSEQ_Neffy_202511_20-Convenience-Refs",
     "CSLSEQ_Neffy_202511_24-How-To-Use-Instructions-Refs",
+    "CSLSEQ_Neffy_202511_25-How-To-Use-Instructions-Step1-Refs",
+    "CSLSEQ_Neffy_202511_25-How-To-Use-Instructions-Step2-Refs",
+    "CSLSEQ_Neffy_202511_25-How-To-Use-Instructions-Step3-Refs",
+
     "CSLSEQ_Neffy_202511_29-Summary-Refs",
   ],
   navigationOverrides = {},
