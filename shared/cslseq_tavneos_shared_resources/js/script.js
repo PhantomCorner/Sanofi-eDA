@@ -23,14 +23,12 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_01-Home",
     "CSLSEQ_Neffy_202511_05-Unmet-Need",
     "CSLSEQ_Neffy_202511_02-Neffy-Menu",
-    "CSLSEQ_Neffy_202511_10-Efficacy",
+    "CSLSEQ_Neffy_202511_10-Efficacy-Menu",
     "CSLSEQ_Neffy_202511_18-Safety",
     "CSLSEQ_Neffy_202511_20-Convenience",
-
-    "CSLSEQ_Tavneos_202410_07_Improved-Disease-Control",
-    "CSLSEQ_Tavneos_202410_13-Guidelines",
-    "CSLSEQ_Tavneos_202410_19-Sitemap-Unmet-Need",
-    "CSLSEQ_Tavneos_202410_20-PI",
+    "CSLSEQ_Neffy_202511_02-How-To-Use",
+    "CSLSEQ_Neffy_202511_29-Summary",
+    "CSLSEQ_Neffy_202511_31-PI",
   ],
   navigation = [
     "CSLSEQ_Tavneos_202410_01-Home",
@@ -86,9 +84,11 @@ var topLevelNavigation = [
     "CSLSEQ_Tavneos_202410_16-How-To-Use-Refs",
     "CSLSEQ_Tavneos_202410_17-How-Should-Be-Monitored-Refs",
     "CSLSEQ_Tavneos_202410_18-Safety-Profile-Refs",
+
     "CSLSEQ_Neffy_202511_18-Safety-Refs",
     "CSLSEQ_Neffy_202511_20-Convenience-Refs",
     "CSLSEQ_Neffy_202511_20-Convenience-Pocket-Sized",
+    "CSLSEQ_Neffy_202511_29-Summary-Refs",
   ],
   navigationOverrides = {},
   materials = [];
