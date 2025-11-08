@@ -54,6 +54,7 @@ var topLevelNavigation = [
     "CSLSEQ_Tavneos_202410_20-PI",
   ],
   popups = [
+    "CSLSEQ_Neffy_202511_05-Unmet-Need-Refs",
     "CSLSEQ_Neffy_202511_07-Neffy-Reliable-Device-Refs",
     "CSLSEQ_Neffy_202511_08-Neffy-Intravail-Tech-Refs",
     "CSLSEQ_Neffy_202511_10-Efficacy-RWE-Refs",
