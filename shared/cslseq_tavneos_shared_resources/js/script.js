@@ -69,13 +69,8 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_20-Convenience-Pocket-Sized",
     "CSLSEQ_Neffy_202511_20-Convenience-Refs",
     "CSLSEQ_Neffy_202511_24-How-To-Use-Instructions-Refs",
-    "CSLSEQ_Neffy_202511_25-How-To-Use-Instructions-Step1-Refs",
-    "CSLSEQ_Neffy_202511_25-How-To-Use-Instructions-Step2-Refs",
-    "CSLSEQ_Neffy_202511_25-How-To-Use-Instructions-Step3-Refs",
     "CSLSEQ_Neffy_202511_26-How-To-Use-Instructions-LRvsRR",
-    "CSLSEQ_Neffy_202511_26-How-To-Use-Instructions-LRvsRR-Refs",
     "CSLSEQ_Neffy_202511_27-How-To-Use-Instructions-Video",
-    "CSLSEQ_Neffy_202511_27-How-To-Use-Instructions-Video-Refs",
     "CSLSEQ_Neffy_202511_29-Summary-Refs",
   ],
   navigationOverrides = {},
@@ -264,6 +259,14 @@ slide.on("tap", "[data-slide]", function () {
         filename.indexOf("_14-Severe") !== -1
       ) {
         url = "14-Who-Can-Be-Treated-Refs";
+      } else if (
+        // how to use instructions series shares one refs page
+        filename.indexOf("_24-How-To-Use-Instructions") !== -1 ||
+        filename.indexOf("_25-How-To-Use-Instructions") !== -1 ||
+        filename.indexOf("_26-How-To-Use-Instructions") !== -1 ||
+        filename.indexOf("_27-How-To-Use-Instructions") !== -1
+      ) {
+        url = "24-How-To-Use-Instructions-Refs";
       } else {
         url = filename.replace(projectprefix, "") + "-Refs";
       }
