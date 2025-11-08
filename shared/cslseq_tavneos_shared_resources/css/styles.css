@@ -554,7 +554,7 @@ body {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 9.5%;
+  height: 7.5%;
   list-style-type: none;
   z-index: 50;
 }
@@ -727,8 +727,8 @@ input {
 
 .close,
 .back {
-  top: 55px;
-  right: 56px;
+  top: 10%;
+  right: 7.5%;
 }
 
 .back {

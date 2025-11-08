@@ -1,363 +1,379 @@
 var url = location.href,
-	projectprefix = 'CSLSEQ_Tavneos_202410_',
-	sessionData = {},
-	storageKey = 'session-data',
-	storedSessionData;
-var filename = url.split('/');
+  projectprefix = "CSLSEQ_Neffy_202511_",
+  sessionData = {},
+  storageKey = "session-data",
+  storedSessionData;
+var filename = url.split("/");
 filename = filename[filename.length - 2];
 
-var popup = $('.popup'),
-	slide = $('.slide'),
-	subslideclose = $('.subslides > .close'),
-	subslides = $('.subslides'),
-	opensubslide = $('.opensub'),
-	// mainMenu = slide.find('.main-menu > li:not(.s,.r)'),
-	controls = $('.notes'),
-	overlay = $('.overlay'),
-	overlay_content = $('.overlay .content'),
-	video = overlay.find('video'),
-	is_uiwebview = false,
-	mailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
+var popup = $(".popup"),
+  slide = $(".slide"),
+  subslideclose = $(".subslides > .close"),
+  subslides = $(".subslides"),
+  opensubslide = $(".opensub"),
+  // mainMenu = slide.find('.main-menu > li:not(.s,.r)'),
+  controls = $(".notes"),
+  overlay = $(".overlay"),
+  overlay_content = $(".overlay .content"),
+  video = overlay.find("video"),
+  is_uiwebview = false,
+  mailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 
 var topLevelNavigation = [
-		'CSLSEQ_Tavneos_202410_01-Home',
-		'CSLSEQ_Tavneos_202410_02-Unmet-Need',
-		'CSLSEQ_Tavneos_202410_07_Improved-Disease-Control',
-		'CSLSEQ_Tavneos_202410_13-Guidelines',
-		'CSLSEQ_Tavneos_202410_19-Sitemap-Unmet-Need',
-		'CSLSEQ_Tavneos_202410_20-PI',
-	],
-	navigation = [
-		'CSLSEQ_Tavneos_202410_01-Home',
-        'CSLSEQ_Tavneos_202410_02-Unmet-Need',
-        'CSLSEQ_Tavneos_202410_03-AAV-Targeted-Approach',
-        'CSLSEQ_Tavneos_202410_04-Risk-of-Relapse',
-        'CSLSEQ_Tavneos_202410_05-People-With-AAV',
-        'CSLSEQ_Tavneos_202410_06_Established-Therapies',
-        'CSLSEQ_Tavneos_202410_07_Improved-Disease-Control',
-        'CSLSEQ_Tavneos_202410_08-First-In-Class',
-        'CSLSEQ_Tavneos_202410_10-Improved-Disease',
-        'CSLSEQ_Tavneos_202410_11-Sustained-Remission',
-        'CSLSEQ_Tavneos_202410_12-Real-Life-Practice',
-        'CSLSEQ_Tavneos_202410_13-Guidelines',
-        'CSLSEQ_Tavneos_202410_14-Who-Can-Be-Treated',
-        'CSLSEQ_Tavneos_202410_14-Severe-Patients',
-        'CSLSEQ_Tavneos_202410_14-Active-Patients',
-        'CSLSEQ_Tavneos_202410_15-When-Can-Be-Initiated',
-        'CSLSEQ_Tavneos_202410_16-How-To-Use',
-        'CSLSEQ_Tavneos_202410_17-How-Should-Be-Monitored',
-        'CSLSEQ_Tavneos_202410_18-Safety-Profile',
-        'CSLSEQ_Tavneos_202410_19-Sitemap-Unmet-Need',
-        'CSLSEQ_Tavneos_202410_20-PI'
-	],
-	popups = [
-		'CSLSEQ_Tavneos_202410_01-Home-Refs',
-        'CSLSEQ_Tavneos_202410_02-Unmet-Need-Refs',
-        'CSLSEQ_Tavneos_202410_03-AAV-Targeted-Approach-Refs',
-        'CSLSEQ_Tavneos_202410_04-Risk-of-Relapse-Refs',
-        'CSLSEQ_Tavneos_202410_04-Vasculitis-Damage-Index',
-        'CSLSEQ_Tavneos_202410_05-People-With-AAV-Refs',
-        'CSLSEQ_Tavneos_202410_05-RAVE-Trial',
-        'CSLSEQ_Tavneos_202410_05-BVAS-Score',
-        'CSLSEQ_Tavneos_202410_06_Established-Therapies-Refs',
-        'CSLSEQ_Tavneos_202410_07_Improved-Disease-Control-Refs',
-        'CSLSEQ_Tavneos_202410_08-First-In-Class-Refs',
-        'CSLSEQ_Tavneos_202410_08-MOA-Video',
-        'CSLSEQ_Tavneos_202410_09-Advocate-Study',
-        'CSLSEQ_Tavneos_202410_09-Key-Inclusion-and-Exclusion',
-        'CSLSEQ_Tavneos_202410_09-Baseline-Characteristics',
-        'CSLSEQ_Tavneos_202410_09-Advocate-Primary-Endpoints',
-        'CSLSEQ_Tavneos_202410_09-Advocate-Secondary-Endpoints',
-        'CSLSEQ_Tavneos_202410_09-Study-Refs',
-        'CSLSEQ_Tavneos_202410_10-Improved-Disease-Refs',
-        'CSLSEQ_Tavneos_202410_11-Sustained-Remission-Refs',
-        'CSLSEQ_Tavneos_202410_12-Real-Life-Practice-Refs',
-        'CSLSEQ_Tavneos_202410_12-Treatment-Regimens',
-        'CSLSEQ_Tavneos_202410_13-Guidelines-Refs',
-        'CSLSEQ_Tavneos_202410_13-Algorithm-For-Induction',
-        'CSLSEQ_Tavneos_202410_13-Overarching-Principles',
-        'CSLSEQ_Tavneos_202410_14-Who-Can-Be-Treated-Refs',
-        'CSLSEQ_Tavneos_202410_15-When-Can-Be-Initiated-Refs',
-        'CSLSEQ_Tavneos_202410_16-How-To-Use-Refs',
-        'CSLSEQ_Tavneos_202410_17-How-Should-Be-Monitored-Refs',
-        'CSLSEQ_Tavneos_202410_18-Safety-Profile-Refs'
-	],
-	navigationOverrides = {
-	},
-	materials = [];
+    "CSLSEQ_Neffy_202511_01-Home",
+    "CSLSEQ_Neffy_202511_05-Unmet-Need",
+    "CSLSEQ_Neffy_202511_02-Neffy-Menu",
+    "CSLSEQ_Neffy_202511_10-Efficacy",
+    "CSLSEQ_Neffy_202511_18-Safety",
+    "CSLSEQ_Tavneos_202410_07_Improved-Disease-Control",
+    "CSLSEQ_Tavneos_202410_13-Guidelines",
+    "CSLSEQ_Tavneos_202410_19-Sitemap-Unmet-Need",
+    "CSLSEQ_Tavneos_202410_20-PI",
+  ],
+  navigation = [
+    "CSLSEQ_Tavneos_202410_01-Home",
+    "CSLSEQ_Tavneos_202410_02-Unmet-Need",
+    "CSLSEQ_Tavneos_202410_03-AAV-Targeted-Approach",
+    "CSLSEQ_Tavneos_202410_04-Risk-of-Relapse",
+    "CSLSEQ_Tavneos_202410_05-People-With-AAV",
+    "CSLSEQ_Tavneos_202410_06_Established-Therapies",
+    "CSLSEQ_Tavneos_202410_07_Improved-Disease-Control",
+    "CSLSEQ_Tavneos_202410_08-First-In-Class",
+    "CSLSEQ_Tavneos_202410_10-Improved-Disease",
+    "CSLSEQ_Tavneos_202410_11-Sustained-Remission",
+    "CSLSEQ_Tavneos_202410_12-Real-Life-Practice",
+    "CSLSEQ_Tavneos_202410_13-Guidelines",
+    "CSLSEQ_Tavneos_202410_14-Who-Can-Be-Treated",
+    "CSLSEQ_Tavneos_202410_14-Severe-Patients",
+    "CSLSEQ_Tavneos_202410_14-Active-Patients",
+    "CSLSEQ_Tavneos_202410_15-When-Can-Be-Initiated",
+    "CSLSEQ_Tavneos_202410_16-How-To-Use",
+    "CSLSEQ_Tavneos_202410_17-How-Should-Be-Monitored",
+    "CSLSEQ_Tavneos_202410_18-Safety-Profile",
+    "CSLSEQ_Tavneos_202410_19-Sitemap-Unmet-Need",
+    "CSLSEQ_Tavneos_202410_20-PI",
+  ],
+  popups = [
+    "CSLSEQ_Tavneos_202410_01-Home-Refs",
+    "CSLSEQ_Tavneos_202410_02-Unmet-Need-Refs",
+    "CSLSEQ_Tavneos_202410_03-AAV-Targeted-Approach-Refs",
+    "CSLSEQ_Tavneos_202410_04-Risk-of-Relapse-Refs",
+    "CSLSEQ_Tavneos_202410_04-Vasculitis-Damage-Index",
+    "CSLSEQ_Tavneos_202410_05-People-With-AAV-Refs",
+    "CSLSEQ_Tavneos_202410_05-RAVE-Trial",
+    "CSLSEQ_Tavneos_202410_05-BVAS-Score",
+    "CSLSEQ_Tavneos_202410_06_Established-Therapies-Refs",
+    "CSLSEQ_Tavneos_202410_07_Improved-Disease-Control-Refs",
+    "CSLSEQ_Tavneos_202410_08-First-In-Class-Refs",
+    "CSLSEQ_Tavneos_202410_08-MOA-Video",
+    "CSLSEQ_Tavneos_202410_09-Advocate-Study",
+    "CSLSEQ_Tavneos_202410_09-Key-Inclusion-and-Exclusion",
+    "CSLSEQ_Tavneos_202410_09-Baseline-Characteristics",
+    "CSLSEQ_Tavneos_202410_09-Advocate-Primary-Endpoints",
+    "CSLSEQ_Tavneos_202410_09-Advocate-Secondary-Endpoints",
+    "CSLSEQ_Tavneos_202410_09-Study-Refs",
+    "CSLSEQ_Tavneos_202410_10-Improved-Disease-Refs",
+    "CSLSEQ_Tavneos_202410_11-Sustained-Remission-Refs",
+    "CSLSEQ_Tavneos_202410_12-Real-Life-Practice-Refs",
+    "CSLSEQ_Tavneos_202410_12-Treatment-Regimens",
+    "CSLSEQ_Tavneos_202410_13-Guidelines-Refs",
+    "CSLSEQ_Tavneos_202410_13-Algorithm-For-Induction",
+    "CSLSEQ_Tavneos_202410_13-Overarching-Principles",
+    "CSLSEQ_Tavneos_202410_14-Who-Can-Be-Treated-Refs",
+    "CSLSEQ_Tavneos_202410_15-When-Can-Be-Initiated-Refs",
+    "CSLSEQ_Tavneos_202410_16-How-To-Use-Refs",
+    "CSLSEQ_Tavneos_202410_17-How-Should-Be-Monitored-Refs",
+    "CSLSEQ_Tavneos_202410_18-Safety-Profile-Refs",
+    "CSLSEQ_Neffy_202511_18-Safety-Refs",
+  ],
+  navigationOverrides = {},
+  materials = [];
 
 //close popup
-overlay.find('.close').on('tap', function () {
-	overlay_content.hasClass('video') ? video.get(0).pause() : null;
-	overlay.removeClass('show');
+overlay.find(".close").on("tap", function () {
+  overlay_content.hasClass("video") ? video.get(0).pause() : null;
+  overlay.removeClass("show");
 });
 
 //open subslide
-opensubslide.on('tap', function () {
-	subslides.addClass('show');
-	slide.attr('class', 'slide');
+opensubslide.on("tap", function () {
+  subslides.addClass("show");
+  slide.attr("class", "slide");
 });
 
 //close subslide
-subslideclose.on('tap', function () {
-	subslides.removeClass('show');
-	slide.attr('class', 'slide');
+subslideclose.on("tap", function () {
+  subslides.removeClass("show");
+  slide.attr("class", "slide");
 });
 
-$('[data-subslide]').on('tap', function () {
-	var sublidecontent = $(this).data('subslide');
-	slide.attr('class', 'slide ' + sublidecontent);
+$("[data-subslide]").on("tap", function () {
+  var sublidecontent = $(this).data("subslide");
+  slide.attr("class", "slide " + sublidecontent);
 });
 
 /*NAVIGATION FUNCTIONS*/
 function handleNavigation() {
-	var mainMenuItems = slide.find('.main-menu > li:not(.s,.r)'), navBtns = $('.btn-nav');
-	// remove prev button on home slide
-	navigation.indexOf(filename) === 0 ? navBtns.remove() : null;
-	controls.on('tap', function () {
-		var $this = $(this),
-			$classes = 'content';
-		if (!overlay.hasClass('show') && !$this.hasClass('disabled')) {
-			//determine if references or study design page to be shown
-			if ($this.hasClass('r')) {
-				$classes += ' ref';
-			} else if ($this.hasClass('s')) {
-				$classes += $this.hasClass('overflow') ? ' study overflow' : ' study';
-			} else if ($this.hasClass('v')) {
-				$classes += ' video';
-				video.get(0).play();
-			}
-			overlay_content.attr('class', $classes);
-			// console.log($classes);
-			//show popup
-			overlay.addClass('show');
-		}
-	});
-	//
-
-	mainMenuItems.on('tap', function (e) {
-		const $this = $(this);
-        cleanNavHistory(true);
-		if (!overlay.hasClass('show') && !$this.hasClass('disabled')) {
-			var itemidx = mainMenuItems.index($this);
-			itemidx > topLevelNavigation.length
-				? (itemidx -= topLevelNavigation.length)
-				: null;
-
-			if (
-				topLevelNavigation[itemidx] != null &&
-				topLevelNavigation[itemidx] !== filename
-			) {
-				HealthyController.navigate(topLevelNavigation[itemidx], null);
-			}
-		}
-	});
-	// prev/next buttons
-	// console.log(navigation);
-	navBtns.on('tap', function (e) {
-		e.stopImmediatePropagation();
-        cleanNavHistory(true);
-		// override
-		const index = getNavigationIndex($(this).hasClass('next'));
-		console.log(index);
-		HealthyController.navigate(navigation[index], null);
-	});
-    
-    // add class if current slide is popup
-    if (popups.indexOf(filename) !== -1) {
-        slide.addClass('mode-popup');
+  var mainMenuItems = slide.find(".main-menu > li:not(.s,.r)"),
+    navBtns = $(".btn-nav");
+  // remove prev button on home slide
+  navigation.indexOf(filename) === 0 ? navBtns.remove() : null;
+  controls.on("tap", function () {
+    var $this = $(this),
+      $classes = "content";
+    if (!overlay.hasClass("show") && !$this.hasClass("disabled")) {
+      //determine if references or study design page to be shown
+      if ($this.hasClass("r")) {
+        $classes += " ref";
+      } else if ($this.hasClass("s")) {
+        $classes += $this.hasClass("overflow") ? " study overflow" : " study";
+      } else if ($this.hasClass("v")) {
+        $classes += " video";
+        video.get(0).play();
+      }
+      overlay_content.attr("class", $classes);
+      // console.log($classes);
+      //show popup
+      overlay.addClass("show");
     }
-    // disable ref
-    if (filename.indexOf('_19-Sitemap') !== -1 || 
-        filename.indexOf('_20-PI') !== -1) {
-        slide.find('.ref').addClass('disabled');
+  });
+  //
+
+  mainMenuItems.on("tap", function (e) {
+    const $this = $(this);
+    cleanNavHistory(true);
+    if (!overlay.hasClass("show") && !$this.hasClass("disabled")) {
+      var itemidx = mainMenuItems.index($this);
+      itemidx > topLevelNavigation.length
+        ? (itemidx -= topLevelNavigation.length)
+        : null;
+
+      if (
+        topLevelNavigation[itemidx] != null &&
+        topLevelNavigation[itemidx] !== filename
+      ) {
+        HealthyController.navigate(topLevelNavigation[itemidx], null);
+      }
     }
+  });
+  // prev/next buttons
+  // console.log(navigation);
+  navBtns.on("tap", function (e) {
+    e.stopImmediatePropagation();
+    cleanNavHistory(true);
+    // override
+    const index = getNavigationIndex($(this).hasClass("next"));
+    console.log(index);
+    HealthyController.navigate(navigation[index], null);
+  });
+
+  // add class if current slide is popup
+  if (popups.indexOf(filename) !== -1) {
+    slide.addClass("mode-popup");
+  }
+  // disable ref
+  if (
+    filename.indexOf("_19-Sitemap") !== -1 ||
+    filename.indexOf("_20-PI") !== -1
+  ) {
+    slide.find(".ref").addClass("disabled");
+  }
 }
 
 function getNavigationIndex(isNext) {
-	const override = navigationOverrides[filename],
-		totalSlides = navigation.length;
-	index = navigation.indexOf(filename);
-	if (isNext) {
-		index = totalSlides === index + 1 ? 0 : index + 1;
-		// console.log(index);
-	} else {
-		index = index < 1 ? index : index - 1;
-	}
-	if (!$.isEmptyObject(override)) {
-		index = isNext
-			? $.isEmptyObject(override.next)
-				? index
-				: navigation.indexOf(override.next)
-			: $.isEmptyObject(override.prev)
-			? index
-			: navigation.indexOf(override.prev);
-		// console.log(index);
-	}
-	return index;
+  const override = navigationOverrides[filename],
+    totalSlides = navigation.length;
+  index = navigation.indexOf(filename);
+  if (isNext) {
+    index = totalSlides === index + 1 ? 0 : index + 1;
+    // console.log(index);
+  } else {
+    index = index < 1 ? index : index - 1;
+  }
+  if (!$.isEmptyObject(override)) {
+    index = isNext
+      ? $.isEmptyObject(override.next)
+        ? index
+        : navigation.indexOf(override.next)
+      : $.isEmptyObject(override.prev)
+      ? index
+      : navigation.indexOf(override.prev);
+    // console.log(index);
+  }
+  return index;
 }
 // HISTORY
-function handleHistoryNav(isBackBtn=false) {
-    const historyNavSlides = getSetNavHistory();
-    if (!$.isEmptyObject(historyNavSlides)) {
-        const currentHistorySlide = historyNavSlides.pop();
-       console.log($.isEmptyObject(currentHistorySlide));
-        if (isBackBtn && $.isEmptyObject(currentHistorySlide)) {
-            HealthyController.removeStorage('navHistory');
-        } else {
-            // console.log(currentHistorySlide);
-         getSetNavHistory(false, historyNavSlides, isBackBtn);
-        }
-        HealthyController.navigate(currentHistorySlide);
+function handleHistoryNav(isBackBtn = false) {
+  const historyNavSlides = getSetNavHistory();
+  if (!$.isEmptyObject(historyNavSlides)) {
+    const currentHistorySlide = historyNavSlides.pop();
+    console.log($.isEmptyObject(currentHistorySlide));
+    if (isBackBtn && $.isEmptyObject(currentHistorySlide)) {
+      HealthyController.removeStorage("navHistory");
+    } else {
+      // console.log(currentHistorySlide);
+      getSetNavHistory(false, historyNavSlides, isBackBtn);
     }
+    HealthyController.navigate(currentHistorySlide);
+  }
 }
-function getSetNavHistory(get=true, historySlides=[], isBackBtn) {
-    var prevNavHistory = JSON.parse(HealthyController.getStorage('navHistory')) || [];
-    if (get) {
-        return prevNavHistory;
-    }
-    if (prevNavHistory.indexOf(filename) == -1 && !isBackBtn) {
-        prevNavHistory.push(filename);
-    }
-    // set history
-    !$.isEmptyObject(historySlides) ? prevNavHistory = historySlides : null;
-    
-     HealthyController.setStorage('navHistory', JSON.stringify(prevNavHistory));
-   // console.log(prevNavHistory);  
+function getSetNavHistory(get = true, historySlides = [], isBackBtn) {
+  var prevNavHistory =
+    JSON.parse(HealthyController.getStorage("navHistory")) || [];
+  if (get) {
+    return prevNavHistory;
+  }
+  if (prevNavHistory.indexOf(filename) == -1 && !isBackBtn) {
+    prevNavHistory.push(filename);
+  }
+  // set history
+  !$.isEmptyObject(historySlides) ? (prevNavHistory = historySlides) : null;
+
+  HealthyController.setStorage("navHistory", JSON.stringify(prevNavHistory));
+  // console.log(prevNavHistory);
 }
 
-const cleanNavHistory = (reset=false) => {
-    const prevNavHistory = getSetNavHistory();
-     if (reset || filename.toLocaleLowerCase().indexOf('-home') !== -1 &&
-        filename.toLocaleLowerCase().indexOf('-refs') === -1) {
-        HealthyController.removeStorage('navHistory');
-    } else if (!$.isEmptyObject(prevNavHistory) && prevNavHistory.indexOf(filename) !== -1) {
-        const _historySlides = prevNavHistory.filter(v => v !== filename);
-        HealthyController.setStorage('navHistory', JSON.stringify(_historySlides));
-       // console.log(_historySlides); 
-    }
-}
+const cleanNavHistory = (reset = false) => {
+  const prevNavHistory = getSetNavHistory();
+  if (
+    reset ||
+    (filename.toLocaleLowerCase().indexOf("-home") !== -1 &&
+      filename.toLocaleLowerCase().indexOf("-refs") === -1)
+  ) {
+    HealthyController.removeStorage("navHistory");
+  } else if (
+    !$.isEmptyObject(prevNavHistory) &&
+    prevNavHistory.indexOf(filename) !== -1
+  ) {
+    const _historySlides = prevNavHistory.filter((v) => v !== filename);
+    HealthyController.setStorage("navHistory", JSON.stringify(_historySlides));
+    // console.log(_historySlides);
+  }
+};
 //
 
 function goToSlide(btn, url, presentation) {
-	var el = $(btn);
-	el.on('tap', function () {
-		if (!overlay.hasClass('show') && !$(btn).hasClass('disabled')) {
-			HealthyController.navigate(projectprefix + url, presentation);
-		}
-	});
+  var el = $(btn);
+  el.on("tap", function () {
+    if (!overlay.hasClass("show") && !$(btn).hasClass("disabled")) {
+      HealthyController.navigate(projectprefix + url, presentation);
+    }
+  });
 }
 
-slide.on('tap', '[data-slide]', function () {
-	var $this = $(this),
-		url = $this.data('slide');
-    switch (url) {
-        case 'ref':
-            // overrides
-            if (filename.indexOf('_14-Active') !== -1 || 
-                filename.indexOf('_14-Severe') !== -1) {
-                url = '14-Who-Can-Be-Treated-Refs';
-            } else {
-                url = filename.replace(projectprefix, '') + '-Refs';
-            }
-            
-        break;
-        case 'study':
-           url = '09-Advocate-Study'
-        break;    
-    }
-   
-	$this.hasClass('return') || $this.parent().hasClass('secondary-nav')
-		? getSetNavHistory(false)
-		: null;
-	HealthyController.navigate(projectprefix + url);
+slide.on("tap", "[data-slide]", function () {
+  var $this = $(this),
+    url = $this.data("slide");
+  switch (url) {
+    case "ref":
+      // overrides
+      if (
+        filename.indexOf("_14-Active") !== -1 ||
+        filename.indexOf("_14-Severe") !== -1
+      ) {
+        url = "14-Who-Can-Be-Treated-Refs";
+      } else {
+        url = filename.replace(projectprefix, "") + "-Refs";
+      }
+
+      break;
+    case "study":
+      url = "09-Advocate-Study";
+      break;
+  }
+
+  $this.hasClass("return") || $this.parent().hasClass("secondary-nav")
+    ? getSetNavHistory(false)
+    : null;
+  HealthyController.navigate(projectprefix + url);
 });
 
 /*slide.find('.slide-toggle').on('tap', function() {
     slide.toggleClass('bg-toggle');
 })*/
 // switch slide BGs
-slide.find('[data-bg-toggle]').on('tap', function(e) {
-    e.stopImmediatePropagation();
-    let parent = $(this).parents('.slide'),
-        bgImgId = $(this).data('bg-toggle'), 
-        bgName = 'bg',
-        currentBgStyle = parent.attr('style');
-    
-    if(currentBgStyle) {
-        currentBgStyle.indexOf('bg-'+bgImgId) === -1 
-            ? (bgName = 'bg-'+bgImgId): null;
-    } else if (parseInt(bgImgId) > 1) {
-        bgName = `${bgName}-${bgImgId}`;
-    }
-    slide.attr('style', "background-image: url('./img/"+bgName+".png')");
-})
+slide.find("[data-bg-toggle]").on("tap", function (e) {
+  e.stopImmediatePropagation();
+  let parent = $(this).parents(".slide"),
+    bgImgId = $(this).data("bg-toggle"),
+    bgName = "bg",
+    currentBgStyle = parent.attr("style");
+
+  if (currentBgStyle) {
+    currentBgStyle.indexOf("bg-" + bgImgId) === -1
+      ? (bgName = "bg-" + bgImgId)
+      : null;
+  } else if (parseInt(bgImgId) > 1) {
+    bgName = `${bgName}-${bgImgId}`;
+  }
+  slide.attr("style", "background-image: url('./img/" + bgName + ".png')");
+});
 
 // save requested material
-slide.on('tap', '[data-request]', function () {
-	var $this = $(this),
-		selectedMatrial = $this.data('request');
-	$this.toggleClass('selected');
-	if ($this.hasClass('selected')) {
-		// save material
-		HealthyController.setSessionData(selectedMatrial);
-	} else {
-		// remove material
-		HealthyController.removeStoredMaterial(selectedMatrial);
-	}
-	handleRequestCount();
+slide.on("tap", "[data-request]", function () {
+  var $this = $(this),
+    selectedMatrial = $this.data("request");
+  $this.toggleClass("selected");
+  if ($this.hasClass("selected")) {
+    // save material
+    HealthyController.setSessionData(selectedMatrial);
+  } else {
+    // remove material
+    HealthyController.removeStoredMaterial(selectedMatrial);
+  }
+  handleRequestCount();
 });
 
 function goToSlideOpenSubslide(btn, url, subslideToShow) {
-	$(btn).on('tap', function () {
-		if (!$(this).hasClass('disabled')) {
-			if (subslideToShow) {
-				HealthyController.setStorage('subslide', subslideToShow);
-			}
-            getSetNavHistory(false);
-			// HealthyController.setStorage('backRef', filename);
-			HealthyController.navigate(url);
-		}
-	});
+  $(btn).on("tap", function () {
+    if (!$(this).hasClass("disabled")) {
+      if (subslideToShow) {
+        HealthyController.setStorage("subslide", subslideToShow);
+      }
+      getSetNavHistory(false);
+      // HealthyController.setStorage('backRef', filename);
+      HealthyController.navigate(url);
+    }
+  });
 }
 
 // append template markup //
 function getFragment() {
-	$.get('./shared/fragment.html', function (templates) {
-		// Inject fragment at the end of the document.
-		$('#fragment').append(templates);
-		slide.prepend($('#template-navigation').html());
-		//
-		handleNavigation();
-        cleanNavHistory();
-		// handle back button
-		const backRef = HealthyController.getStorage('backRef'),
-         _historySlides = getSetNavHistory();
-        // console.log(_historySlides);
-        if (_historySlides && !$.isEmptyObject(_historySlides)) {
-			// show back button
-			$('.back').fadeIn(250);
-            popups.indexOf(filename) === -1 ? slide.addClass('bk-mode') : null;
-			slide.on('tap', '.back', function () {
-                handleHistoryNav(true);
-			});
-		} else {
-            popups.indexOf(filename) == -1 ? $('.back').addClass('disabled') : null;
-		}
-	});
+  $.get("./shared/fragment.html", function (templates) {
+    // Inject fragment at the end of the document.
+    $("#fragment").append(templates);
+    slide.prepend($("#template-navigation").html());
+    //
+    handleNavigation();
+    cleanNavHistory();
+    // handle back button
+    const backRef = HealthyController.getStorage("backRef"),
+      _historySlides = getSetNavHistory();
+    // console.log(_historySlides);
+    if (_historySlides && !$.isEmptyObject(_historySlides)) {
+      // show back button
+      $(".back").fadeIn(250);
+      popups.indexOf(filename) === -1 ? slide.addClass("bk-mode") : null;
+      slide.on("tap", ".back", function () {
+        handleHistoryNav(true);
+      });
+    } else {
+      popups.indexOf(filename) == -1 ? $(".back").addClass("disabled") : null;
+    }
+  });
 }
 
 // Slide navigation
-slide.on('swipeleft swiperight', function (e) {
-    cleanNavHistory(true);
-	if (
-		!$(this).hasClass('disableSwipeNavigation') &&
-        !$(this).hasClass('mode-popup') &&
-		!$(e.target).hasClass('swiper-no-swiping', 'btn')
-	) {
-		const index = getNavigationIndex(e.type === 'swipeleft');
-		HealthyController.navigate(navigation[index], null);
-	}
+slide.on("swipeleft swiperight", function (e) {
+  cleanNavHistory(true);
+  if (
+    !$(this).hasClass("disableSwipeNavigation") &&
+    !$(this).hasClass("mode-popup") &&
+    !$(e.target).hasClass("swiper-no-swiping", "btn")
+  ) {
+    const index = getNavigationIndex(e.type === "swipeleft");
+    HealthyController.navigate(navigation[index], null);
+  }
 });
 
 /* $(".pi").on('tap', function(){
@@ -365,99 +381,99 @@ slide.on('swipeleft swiperight', function (e) {
 }) */
 var HealthyController = HealthyController || {};
 HealthyController = {
-	prefix:
-		typeof projectprefix !== 'undefined' && projectprefix != undefined
-			? projectprefix
-			: '',
-	//storage functions:
-	getStorage: function (key) {
-		var k = HealthyController.prefix + key;
-		var ret = localStorage.getItem(k);
-		return ret;
-	},
-	setStorage: function (key, value) {
-		var k = HealthyController.prefix + key;
-		localStorage.setItem(k, value);
-	},
-	removeStorage: function (key) {
-		var k = HealthyController.prefix + key;
-		localStorage.removeItem(k);
-	},
-	setSessionData: function (key, value = null, isMaterial = true) {
-		console.log('store...', storedSessionData);
-		if (isMaterial) {
-			var storedMaterials = HealthyController.getStoredMaterials();
-			// it's material and if first time
-			if ($.isEmptyObject(storedMaterials)) {
-				storedSessionData.materials = [key];
-				HealthyController.saveSessionData(storedSessionData);
-			} else if (storedMaterials.indexOf(key) === -1) {
-				// new material
-				console.log('New', storedSessionData);
-				storedSessionData.materials.push(key);
-				HealthyController.saveSessionData(storedSessionData);
-			}
-		} else if (value) {
-			// key/value => Not material
-			//  var item = {};
-			//item[key] = value;
-			storedSessionData.email = value;
-			HealthyController.saveSessionData(storedSessionData);
-		}
-		// console.log(key, value);
-		//console.log(storedMaterials);
-	},
-	saveSessionData: function (data) {
-		HealthyController.setStorage(storageKey, JSON.stringify(data));
-	},
-	getSessionData: function () {
-		return JSON.parse(HealthyController.getStorage(storageKey)) || {};
-	},
-	getStoredMaterials: function () {
-		storedSessionData = HealthyController.getSessionData();
-		return storedSessionData.materials || [];
-	},
-	removeStoredMaterial: function (key) {
-		var materials = [...HealthyController.getStoredMaterials()];
-		materials.splice(materials.indexOf(key), 1);
-		storedSessionData.materials = materials;
-		HealthyController.saveSessionData(storedSessionData);
-	},
-	navigate: function (url, presentation) {
-		if (is_uiwebview) {
-			if (presentation) {
-				document.location =
-					'veeva:gotoSlide(' + url + '.zip, ' + presentation + ')';
-			} else {
-				document.location = 'veeva:gotoSlide(' + url + '.zip)';
-			}
-		} else {
-			//  console.log(url);
-			document.location = '../' + url + '/index.html';
-		}
-	},
+  prefix:
+    typeof projectprefix !== "undefined" && projectprefix != undefined
+      ? projectprefix
+      : "",
+  //storage functions:
+  getStorage: function (key) {
+    var k = HealthyController.prefix + key;
+    var ret = localStorage.getItem(k);
+    return ret;
+  },
+  setStorage: function (key, value) {
+    var k = HealthyController.prefix + key;
+    localStorage.setItem(k, value);
+  },
+  removeStorage: function (key) {
+    var k = HealthyController.prefix + key;
+    localStorage.removeItem(k);
+  },
+  setSessionData: function (key, value = null, isMaterial = true) {
+    console.log("store...", storedSessionData);
+    if (isMaterial) {
+      var storedMaterials = HealthyController.getStoredMaterials();
+      // it's material and if first time
+      if ($.isEmptyObject(storedMaterials)) {
+        storedSessionData.materials = [key];
+        HealthyController.saveSessionData(storedSessionData);
+      } else if (storedMaterials.indexOf(key) === -1) {
+        // new material
+        console.log("New", storedSessionData);
+        storedSessionData.materials.push(key);
+        HealthyController.saveSessionData(storedSessionData);
+      }
+    } else if (value) {
+      // key/value => Not material
+      //  var item = {};
+      //item[key] = value;
+      storedSessionData.email = value;
+      HealthyController.saveSessionData(storedSessionData);
+    }
+    // console.log(key, value);
+    //console.log(storedMaterials);
+  },
+  saveSessionData: function (data) {
+    HealthyController.setStorage(storageKey, JSON.stringify(data));
+  },
+  getSessionData: function () {
+    return JSON.parse(HealthyController.getStorage(storageKey)) || {};
+  },
+  getStoredMaterials: function () {
+    storedSessionData = HealthyController.getSessionData();
+    return storedSessionData.materials || [];
+  },
+  removeStoredMaterial: function (key) {
+    var materials = [...HealthyController.getStoredMaterials()];
+    materials.splice(materials.indexOf(key), 1);
+    storedSessionData.materials = materials;
+    HealthyController.saveSessionData(storedSessionData);
+  },
+  navigate: function (url, presentation) {
+    if (is_uiwebview) {
+      if (presentation) {
+        document.location =
+          "veeva:gotoSlide(" + url + ".zip, " + presentation + ")";
+      } else {
+        document.location = "veeva:gotoSlide(" + url + ".zip)";
+      }
+    } else {
+      //  console.log(url);
+      document.location = "../" + url + "/index.html";
+    }
+  },
 };
 // persist material selection
 var storedMaterials = HealthyController.getStoredMaterials(),
-	requestCount = slide.find('.request-count i');
+  requestCount = slide.find(".request-count i");
 if (
-	slide.find('[data-request]').length > 0 &&
-	!$.isEmptyObject(storedMaterials)
+  slide.find("[data-request]").length > 0 &&
+  !$.isEmptyObject(storedMaterials)
 ) {
-	$.each(storedMaterials, function (i, v) {
-		slide.find('[data-request=' + v + ']').addClass('selected');
-	});
-	handleRequestCount();
+  $.each(storedMaterials, function (i, v) {
+    slide.find("[data-request=" + v + "]").addClass("selected");
+  });
+  handleRequestCount();
 }
 
 function handleRequestCount() {
-	storedMaterials = HealthyController.getStoredMaterials();
-	if (storedMaterials.length > 0) {
-		requestCount.text(storedMaterials.length);
-		slide.find('[data-request]').hasClass('selected')
-			? requestCount.parent().fadeIn()
-			: requestCount.parent().hide();
-	} /* else {
+  storedMaterials = HealthyController.getStoredMaterials();
+  if (storedMaterials.length > 0) {
+    requestCount.text(storedMaterials.length);
+    slide.find("[data-request]").hasClass("selected")
+      ? requestCount.parent().fadeIn()
+      : requestCount.parent().hide();
+  } /* else {
         requestCount.parent().hide()
     } */
 }
@@ -465,79 +481,79 @@ function handleRequestCount() {
 // console.log(storedMaterials);
 
 function fillDiv(div, proportional) {
-	var currentWidth = div.outerWidth(); // "1024";//
-	var currentHeight = div.outerHeight(); // "768";//
+  var currentWidth = div.outerWidth(); // "1024";//
+  var currentHeight = div.outerHeight(); // "768";//
 
-	var availableHeight = window.innerHeight;
-	var availableWidth = window.innerWidth;
+  var availableHeight = window.innerHeight;
+  var availableWidth = window.innerWidth;
 
-	var scaleX = availableWidth / currentWidth;
-	var scaleY = availableHeight / currentHeight;
+  var scaleX = availableWidth / currentWidth;
+  var scaleY = availableHeight / currentHeight;
 
-	if (proportional) {
-		scaleX = Math.min(scaleX, scaleY);
-		scaleY = scaleX;
-	}
+  if (proportional) {
+    scaleX = Math.min(scaleX, scaleY);
+    scaleY = scaleX;
+  }
 
-	var translationX = Math.round((availableWidth - currentWidth * scaleX) / 2);
-	var translationY = Math.round((availableHeight - currentHeight * scaleY) / 2);
+  var translationX = Math.round((availableWidth - currentWidth * scaleX) / 2);
+  var translationY = Math.round((availableHeight - currentHeight * scaleY) / 2);
 
-	div.css({
-		position: 'fixed',
-		left: '0px',
-		top: '0px',
-		'-webkit-transform':
-			'translate(' +
-			translationX +
-			'px, ' +
-			translationY +
-			'px) scale3d(' +
-			scaleX +
-			', ' +
-			scaleY +
-			', 1)',
-		'-webkit-transform-origin': '0 0',
-	});
+  div.css({
+    position: "fixed",
+    left: "0px",
+    top: "0px",
+    "-webkit-transform":
+      "translate(" +
+      translationX +
+      "px, " +
+      translationY +
+      "px) scale3d(" +
+      scaleX +
+      ", " +
+      scaleY +
+      ", 1)",
+    "-webkit-transform-origin": "0 0",
+  });
 }
 
 function initialize() {
-	var div = $('#slide');
-	fillDiv(div, true);
+  var div = $("#slide");
+  fillDiv(div, true);
 
-	if ('onorientationchange' in window) {
-		console.log('Using orientationchange');
-		// There seems to be a bug in some Android variants such that the
-		// metrics like innerHeight and outerHeight (used in fillDiv above)
-		// are not updated when the orientationEvent is triggered. The
-		// half-second delay gives the browser a chance to update the
-		// metrics before rescaling the div.
-		$(window).bind('orientationchange', function () {
-			setTimeout(function () {
-				fillDiv(div, true);
-			}, 250);
-		});
-	} else if ('ondeviceorientation' in window) {
-		console.log('Using deviceorientation');
-		// Unlike the event above this not limited to a horzontal/vertical
-		// flip and will trigger for any device orientation movement
-		$(window).bind('deviceorientation', function () {
-			setTimeout(function () {
-				fillDiv(div, true);
-			}, 250);
-		});
-	} else {
-		console.log('No orientation supported, fallback to resize');
-		$(window).bind('resize', function () {
-			fillDiv(div, true);
-		});
-	}
+  if ("onorientationchange" in window) {
+    console.log("Using orientationchange");
+    // There seems to be a bug in some Android variants such that the
+    // metrics like innerHeight and outerHeight (used in fillDiv above)
+    // are not updated when the orientationEvent is triggered. The
+    // half-second delay gives the browser a chance to update the
+    // metrics before rescaling the div.
+    $(window).bind("orientationchange", function () {
+      setTimeout(function () {
+        fillDiv(div, true);
+      }, 250);
+    });
+  } else if ("ondeviceorientation" in window) {
+    console.log("Using deviceorientation");
+    // Unlike the event above this not limited to a horzontal/vertical
+    // flip and will trigger for any device orientation movement
+    $(window).bind("deviceorientation", function () {
+      setTimeout(function () {
+        fillDiv(div, true);
+      }, 250);
+    });
+  } else {
+    console.log("No orientation supported, fallback to resize");
+    $(window).bind("resize", function () {
+      fillDiv(div, true);
+    });
+  }
 }
 
 $(function () {
-	// append global nav fragment
-	getFragment();
-	// initialize();
-	//console.log(slide.find('.back'));
+  // append global nav fragment
+  getFragment();
+  // initialize();
+  //console.log(slide.find('.back'));
 });
 
 //$(window).load(initialize);
