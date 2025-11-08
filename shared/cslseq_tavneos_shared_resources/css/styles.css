@@ -765,7 +765,7 @@ input {
 .btn.ref,
 .btn.study-ref,
 .btn.study {
-  /* background-color: rgb(0 58 255 / 50%); */
+  background-color: rgb(0 255 24 / 50%);
   width: 5.5%;
   height: 7.5%;
   right: 0;
