@@ -765,10 +765,12 @@ input {
 .btn.ref,
 .btn.study-ref,
 .btn.study {
-  width: 5%;
-  height: 6.5%;
+  /* background-color: rgb(0 58 255 / 50%); */
+  width: 5.5%;
+  height: 7.5%;
+  right: 0;
   min-width: inherit;
-  top: 11%;
+  /* bottom: 11%; */
   bottom: auto;
 }
 
