@@ -89,6 +89,8 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_20-Convenience-Refs",
     "CSLSEQ_Neffy_202511_20-Convenience-Pocket-Sized",
     "CSLSEQ_Neffy_202511_29-Summary-Refs",
+    "CSLSEQ_Neffy_202511_97-Neffy-Reliable-Device-Refs",
+    "CSLSEQ_Neffy_202511_97-Neffy-Intravail-Tech-Refs",
   ],
   navigationOverrides = {},
   materials = [];
