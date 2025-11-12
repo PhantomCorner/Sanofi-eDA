@@ -162,10 +162,19 @@ function handleNavigation() {
     HealthyController.navigate(navigation[index], null);
   });
 
-  // Sub-menu点击切换效果
+  // open sub menu
   $(".submenu-img").on("tap", function (e) {
     e.stopPropagation();
     $(this).toggleClass("active");
+  });
+
+  // sub menu options navigation to data slide
+  $(".submenu-option[data-slide]").on("tap", function (e) {
+    e.stopPropagation();
+    const targetSlide = $(this).attr("data-slide");
+    if (targetSlide) {
+      HealthyController.navigate(projectprefix + targetSlide, null);
+    }
   });
 
   // add class if current slide is popup

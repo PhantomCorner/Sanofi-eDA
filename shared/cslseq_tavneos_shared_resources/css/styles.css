@@ -594,11 +594,62 @@ body {
   background-position: bottom center;
   z-index: 999;
   cursor: pointer;
+  transition: transform 0.3s ease;
 }
 
 /* 点击时上升100px，为下方留出100px空间 */
 .submenu-img.active {
   transform: translateY(-100px);
+}
+
+/* Sub-menu展开后下方的选项容器 */
+.submenu-options {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  z-index: 998;
+  display: none;
+}
+
+.submenu-img.active ~ .submenu-options {
+  display: flex;
+  flex-direction: column;
+}
+
+.submenu-option {
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  cursor: pointer;
+}
+
+/* === sub options for neffy === */
+.submenu-option-1[data-submenu="3"] {
+  background-image: url("../img/neffy-submenu/RWE.png");
+}
+
+.submenu-option-2[data-submenu="3"] {
+  background-image: url("../img/neffy-submenu/Intravail.png");
+}
+/* === sub options for Efficacy === */
+.submenu-option-1[data-submenu="4"] {
+  background-image: url("../img/neffy-submenu/RWE.png");
+}
+
+.submenu-option-2[data-submenu="4"] {
+  background-image: url("../img/neffy-submenu/Intravail.png");
+}
+/* === sub options for how to use === */
+.submenu-option-1[data-submenu="7"] {
+  background-image: url("../img/neffy-submenu/RWE.png");
+}
+
+.submenu-option-2[data-submenu="7"] {
+  background-image: url("../img/neffy-submenu/Intravail.png");
 }
 
 /* .pathway-immuno {
