@@ -21,6 +21,37 @@
 			right: 23.5%;
 		}
 
+		.toggle-input {
+			position: absolute;
+			width: 400px;
+			height: 40px;
+			left: 12.5%;
+			bottom: 22.5%;
+			display: none;
+			border: 1px solid #ccc;
+			border-radius: 5px;
+			font-size: 14px;
+			background-color: #fff;
+		}
+
+		.toggle-input.show {
+			display: block;
+		}
+
+		.url {
+			width: 300px;
+			height: 30px;
+			right: 17.5%;
+			bottom: 49%;
+			min-width: 0 !important;
+		}
+
+		.url a {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+
 		.btn.sw {
 			bottom: 190px;
 		}
@@ -35,9 +66,10 @@
 
 <body>
 	<section id="slide" class="slide">
-		<span class="btn bt1"></span>
+		<span class="btn url"><a href="https://www.cslseqirus.com.au/privacy-policy"></a></span>
+		<span class="btn bt1 saveEmail"></span>
 		<span class="btn bt2 btn-toggle btn-toggle-default"></span>
-		<input type="hidden" class="btn-toggle-value" value="off" />
+		<input type="text" class="toggle-input" placeholder="Email address" />
 		<div class="overlay">
 			<div class="content"><span class="close"></span></div>
 		</div>

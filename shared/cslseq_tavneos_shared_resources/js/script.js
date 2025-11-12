@@ -177,9 +177,21 @@ function handleNavigation() {
     }
   });
 
-  // Toggle button click handler
+  // Toggle button click handler with input box toggle
   $(".btn-toggle-default").on("tap", function () {
     $(this).toggleClass("active");
+    // Toggle input box visibility
+    $(".toggle-input").toggleClass("show");
+  });
+
+  // Save email button click handler
+  $(".saveEmail").on("tap", function () {
+    const emailValue = $(".toggle-input").val();
+    if (emailValue) {
+      alert("Email: " + emailValue);
+    } else {
+      alert("Please enter an email address");
+    }
   });
 
   // add class if current slide is popup
