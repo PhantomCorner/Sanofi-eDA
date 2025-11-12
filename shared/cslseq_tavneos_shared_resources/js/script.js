@@ -133,6 +133,12 @@ function handleNavigation() {
     cleanNavHistory(true);
     if (!overlay.hasClass("show") && !$this.hasClass("disabled")) {
       var itemidx = mainMenuItems.index($this);
+
+      // Disable menu items for neffy, efficacy, how to use
+      if (itemidx === 2 || itemidx === 3 || itemidx === 6) {
+        return false; // Prevent navigation
+      }
+
       itemidx > topLevelNavigation.length
         ? (itemidx -= topLevelNavigation.length)
         : null;
