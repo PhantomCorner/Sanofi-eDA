@@ -581,23 +581,24 @@ body {
   background-color: rgba(255, 255, 255, 0.5);
 }
 
-/* Sub-menu image overlay */
-.main-menu > li:nth-child(3)::before,
-.main-menu > li:nth-child(4)::before,
-.main-menu > li:nth-child(7)::before {
-  content: "";
+/* Sub-menu */
+.submenu-img {
   position: absolute;
   bottom: 100%;
   left: 0;
   width: 100%;
-  height: auto;
-  min-height: 200px;
+  height: 100%;
   background-image: url("../img/sub-menu.png");
   background-size: contain;
   background-repeat: no-repeat;
   background-position: bottom center;
   z-index: 999;
-  pointer-events: none;
+  cursor: pointer;
+}
+
+/* 点击时上升100px，为下方留出100px空间 */
+.submenu-img.active {
+  transform: translateY(-100px);
 }
 
 /* .pathway-immuno {

@@ -162,6 +162,12 @@ function handleNavigation() {
     HealthyController.navigate(navigation[index], null);
   });
 
+  // Sub-menu点击切换效果
+  $(".submenu-img").on("tap", function (e) {
+    e.stopPropagation();
+    $(this).toggleClass("active");
+  });
+
   // add class if current slide is popup
   if (popups.indexOf(filename) !== -1) {
     slide.addClass("mode-popup");
