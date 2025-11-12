@@ -844,7 +844,7 @@ input {
   bottom: auto;
 }
 
-/* Toggle button - 默认和切换状态 */
+/* Toggle button  */
 .btn-toggle {
   background-size: contain;
   background-repeat: no-repeat;
@@ -852,12 +852,12 @@ input {
   cursor: pointer;
 }
 
-/* 默认背景图 */
+/* off button background */
 .btn-toggle-default {
   background-image: url("../img/consent/off.png");
 }
 
-/* 激活状态背景图 */
+/* on button background */
 .btn-toggle-default.active {
   background-image: url("../img/consent/on.png");
 }
