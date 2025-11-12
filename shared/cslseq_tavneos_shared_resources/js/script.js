@@ -177,6 +177,11 @@ function handleNavigation() {
     }
   });
 
+  // Toggle button click handler
+  $(".btn-toggle-default").on("tap", function () {
+    $(this).toggleClass("active");
+  });
+
   // add class if current slide is popup
   if (popups.indexOf(filename) !== -1) {
     slide.addClass("mode-popup");
