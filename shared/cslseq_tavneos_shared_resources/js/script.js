@@ -26,7 +26,7 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_98-Efficacy-Menu",
     "CSLSEQ_Neffy_202511_18-Safety",
     "CSLSEQ_Neffy_202511_20-Convenience",
-    "CSLSEQ_Neffy_202511_99-How-To-Use-Menu",
+    "CSLSEQ_Neffy_202511_23-How-To-Use",
     "CSLSEQ_Neffy_202511_29-Summary",
     "CSLSEQ_Neffy_202511_31-PI",
   ],
@@ -54,6 +54,7 @@ var topLevelNavigation = [
     "CSLSEQ_Tavneos_202410_20-PI",
   ],
   popups = [
+    "CSLSEQ_Neffy_202511_01-Home-Refs",
     "CSLSEQ_Neffy_202511_05-Unmet-Need-Refs",
     "CSLSEQ_Neffy_202511_07-Neffy-Reliable-Device-Refs",
     "CSLSEQ_Neffy_202511_08-Neffy-Intravail-Tech-Refs",
