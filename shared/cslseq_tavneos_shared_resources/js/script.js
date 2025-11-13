@@ -71,6 +71,7 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_26-How-To-Use-Instructions-LRvsRR",
     "CSLSEQ_Neffy_202511_27-How-To-Use-Instructions-Video",
     "CSLSEQ_Neffy_202511_29-Summary-Refs",
+    "CSLSEQ_Neffy_202511_32-Privacy",
   ],
   navigationOverrides = {},
   materials = [];
