@@ -588,7 +588,7 @@ body {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url("../img/sub-menu.png");
+  background-image: url("../img/submenu/open.png");
   background-size: contain;
   background-repeat: no-repeat;
   background-position: bottom center;
@@ -599,6 +599,7 @@ body {
 
 .submenu-img.active {
   transform: translateY(-100px);
+  background-image: url("../img/submenu/close.png");
 }
 
 .submenu-options {

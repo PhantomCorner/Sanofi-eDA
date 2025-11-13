@@ -175,11 +175,16 @@ function handleNavigation() {
     }
   });
 
-  // Toggle button click handler with input box toggle
-  $(".btn-toggle-default").on("tap", function () {
-    $(this).toggleClass("active");
-    // Toggle input box visibility
-    $(".toggle-input").toggleClass("show");
+  // Monitor input field changes
+  $(".toggle-input").on("input", function () {
+    const emailValue = $(this).val().trim();
+    if (emailValue) {
+      // Add active class if there's input
+      $(".btn-toggle-default").addClass("active");
+    } else {
+      // Remove active class if input is empty
+      $(".btn-toggle-default").removeClass("active");
+    }
   });
 
   // Save email button click handler
