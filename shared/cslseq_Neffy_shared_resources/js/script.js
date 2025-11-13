@@ -48,7 +48,6 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_25-How-To-Use-Instructions-Step3",
     "CSLSEQ_Neffy_202511_29-Summary",
     "CSLSEQ_Neffy_202511_31-PI",
-    "CSLSEQ_Neffy_202511_99-Privacy",
   ],
   popups = [
     "CSLSEQ_Neffy_202511_01-Home-Refs",
