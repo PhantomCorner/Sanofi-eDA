@@ -162,6 +162,13 @@ function handleNavigation() {
   $(".submenu-img").on("tap", function (e) {
     e.stopPropagation();
     $(this).toggleClass("active");
+
+    // Check if any submenu is active and toggle slide background
+    if ($(".submenu-img.active").length > 0) {
+      $(".slide").addClass("submenu-open");
+    } else {
+      $(".slide").removeClass("submenu-open");
+    }
   });
 
   // sub menu options navigation to data slide

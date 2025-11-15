@@ -205,11 +205,38 @@ body {
   background-repeat: no-repeat;
   background-size: 100% auto;
 
+  // Bottom gradient overlay for submenu
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 20%;
+    background: linear-gradient(
+      to top,
+      rgba($color-black, 0.8),
+      rgba($color-black, 0)
+    );
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  // Show overlay when submenu is open
+  &.submenu-open::before {
+    opacity: 1;
+    visibility: visible;
+  }
+
   > div {
     &.main-content {
       margin: 200px 20px 0 48px;
       max-height: 500px;
       position: relative;
+      z-index: 2; // Keep content above overlay
     }
   }
 
