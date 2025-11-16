@@ -13,16 +13,6 @@
   transition-duration: 0.4s;
 }
 
-.btn, .btn-nav,
-.close,
-.back,
-.back-default,
-.btn-ref,
-.bg-toggle, .subslides, .secondary-nav > li, .opensub, .main-menu > li, .notes, .sitemap > li, .overlay [class*=study-link], .overlay [class*=ref-link].pdfs a, .overlay [class*=ref-link], .cslb-logo, .main-content .mat-list > li {
-  border-left: 1px solid white;
-  border-right: 1px solid white;
-}
-
 .request-count i, .main-content .action .btn-send, .main-content .action, .main-content .mat-list .title, .main-content .mat-list > li, .main-content .mat-list {
   display: -webkit-flex;
   display: flex;
@@ -511,7 +501,7 @@ body {
 
 .submenu-img {
   position: absolute;
-  bottom: 100%;
+  bottom: 97%;
   left: 0;
   width: 100%;
   height: 100%;
