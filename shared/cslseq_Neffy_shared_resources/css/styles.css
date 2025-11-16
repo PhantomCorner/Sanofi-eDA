@@ -192,7 +192,6 @@ body {
   background-size: cover;
   background-position: top center;
   background-repeat: no-repeat;
-  z-index: 50;
 }
 .step-box.active {
   height: 60%;
