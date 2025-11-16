@@ -215,6 +215,20 @@ function handleNavigation() {
   }
 }
 
+// for how to use steps
+$("[data-step-toggle]").on("tap", function (e) {
+  e.preventDefault();
+  e.stopPropagation();
+
+  var stepNum = $(this).attr("data-step-toggle");
+  var stepBox = $('.step-box[data-step="' + stepNum + '"]');
+  var stepBtn = $(this);
+
+  // Toggle active state for individual step box
+  stepBox.toggleClass("active");
+  stepBtn.toggleClass("active");
+});
+
 function getNavigationIndex(isNext) {
   const override = navigationOverrides[filename],
     totalSlides = navigation.length;

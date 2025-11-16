@@ -1,14 +1,9 @@
-.back,
-.overlay,
-.request-count:before,
-form .mail:after,
-[data-request]:after {
+.back, .overlay, .request-count:before, form .mail:after, [data-request]:after {
   background-size: 100% auto;
   background-repeat: no-repeat;
 }
 
-.overlay,
-body ::-webkit-scrollbar-thumb {
+.overlay, body ::-webkit-scrollbar-thumb {
   -webkit-transition: all 0.3s ease-out;
   transition: all 0.3s ease-out;
 }
@@ -18,54 +13,17 @@ body ::-webkit-scrollbar-thumb {
   transition-duration: 0.4s;
 }
 
-.btn,
-.btn-nav,
+.btn, .btn-nav,
 .close,
 .back,
 .back-default,
 .btn-ref,
-.bg-toggle,
-.subslides,
-.secondary-nav > li,
-.opensub,
-.main-menu > li,
-.notes,
-.sitemap > li,
-.overlay [class*="study-link"],
-.overlay [class*="ref-link"].pdfs a,
-.overlay [class*="ref-link"],
-.cslb-logo,
-.main-content .mat-list > li {
-  border: 1px solid white;
-  background-color: rgba(255, 0, 255, 0.5);
-}
-.disabled.btn,
-.disabled.btn-nav,
-.disabled.close,
-.disabled.back,
-.disabled.back-default,
-.disabled.btn-ref,
-.disabled.bg-toggle,
-.disabled.subslides,
-.secondary-nav > li.disabled,
-.disabled.opensub,
-.main-menu > li.disabled,
-.disabled.notes,
-.sitemap > li.disabled,
-.overlay .disabled[class*="study-link"],
-.overlay [class*="ref-link"].pdfs a.disabled,
-.overlay .disabled[class*="ref-link"],
-.disabled.cslb-logo,
-.main-content .mat-list > li.disabled {
-  background-color: rgba(128, 128, 128, 0);
+.bg-toggle, .subslides, .secondary-nav > li, .opensub, .main-menu > li, .notes, .sitemap > li, .overlay [class*=study-link], .overlay [class*=ref-link].pdfs a, .overlay [class*=ref-link], .cslb-logo, .main-content .mat-list > li {
+  border-left: 1px solid white;
+  border-right: 1px solid white;
 }
 
-.request-count i,
-.main-content .action .btn-send,
-.main-content .action,
-.main-content .mat-list .title,
-.main-content .mat-list > li,
-.main-content .mat-list {
+.request-count i, .main-content .action .btn-send, .main-content .action, .main-content .mat-list .title, .main-content .mat-list > li, .main-content .mat-list {
   display: -webkit-flex;
   display: flex;
 }
@@ -84,8 +42,7 @@ body ::-webkit-scrollbar-thumb {
   border-color: white;
 }
 
-.bk-close,
-.overlay .video .close {
+.bk-close, .overlay .video .close {
   right: 25px;
   top: 95px;
   width: 36px;
@@ -94,10 +51,7 @@ body ::-webkit-scrollbar-thumb {
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 50%;
 }
-.bk-close:before,
-.overlay .video .close:before,
-.bk-close:after,
-.overlay .video .close:after {
+.bk-close:before, .overlay .video .close:before, .bk-close:after, .overlay .video .close:after {
   content: "";
   width: 68%;
   height: 1px;
@@ -108,42 +62,23 @@ body ::-webkit-scrollbar-thumb {
   margin: auto;
   background-color: white;
 }
-.bk-close:after,
-.overlay .video .close:after {
+.bk-close:after, .overlay .video .close:after {
   transform: rotate(45deg);
   background-color: rgba(255, 255, 255, 0.9);
 }
-.bk-close:before,
-.overlay .video .close:before {
+.bk-close:before, .overlay .video .close:before {
   transform: rotate(-45deg);
   background-color: rgba(255, 255, 255, 0.9);
 }
 
-.abs,
-.btn,
-.btn-nav,
+.abs, .btn, .btn-nav,
 .close,
 .back,
 .back-default,
 .btn-ref,
-.bg-toggle,
-.secondary-nav,
-.subslides,
-.opensub,
-.main-menu,
-.sitemap,
-.cslb-logo,
-.overlay,
-.content,
-.request-count i,
-.btn-request:after,
-form .mail:after,
-.bk-close,
-.overlay .video .close,
-.bk-close:before,
-.overlay .video .close:before,
-.bk-close:after,
-.overlay .video .close:after {
+.bg-toggle, .secondary-nav,
+.subslides, .opensub, .main-menu, .sitemap, .cslb-logo, .overlay,
+.content, .request-count i, .btn-request:after, form .mail:after, .bk-close, .overlay .video .close, .bk-close:before, .overlay .video .close:before, .bk-close:after, .overlay .video .close:after {
   position: absolute;
   z-index: 2;
 }
@@ -199,13 +134,11 @@ html {
   position: relative;
   font-size: 18px;
   line-height: 1.1em;
-  font-family: "Montserrat-Regular", "Helvetica Neue", "HelveticaNeue",
-    Helvetica, Arial, sans-serif;
+  font-family: "Montserrat-Regular", "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
   color: #57575a;
 }
 
 body ::-webkit-scrollbar-thumb {
-  cursor: pointer;
   border-radius: 10px;
   background: #c9777f;
 }
@@ -233,7 +166,6 @@ body {
   background-repeat: no-repeat;
   background-size: 100% auto;
 }
-/*  for when open submenu, add a gradient to the bottom part of slide */
 .slide::before {
   content: "";
   position: absolute;
@@ -260,6 +192,51 @@ body {
 }
 .slide.bg-toggle {
   background-image: url("../../img/bg-2.png");
+}
+
+.step-box {
+  position: absolute;
+  top: 23%;
+  width: 20%;
+  height: 43%;
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+  z-index: 50;
+}
+.step-box.active {
+  height: 60%;
+}
+.step-box[data-step="1"] {
+  left: 28%;
+  background-image: url("/shared/cslseq_Neffy_shared_resources/img/how-to-use-steps/1c.png");
+}
+.step-box[data-step="1"].active {
+  background-image: url("/shared/cslseq_Neffy_shared_resources/img/how-to-use-steps/1o.png");
+}
+.step-box[data-step="2"] {
+  left: 50%;
+  background-image: url("/shared/cslseq_Neffy_shared_resources/img/how-to-use-steps/2c.png");
+}
+.step-box[data-step="2"].active {
+  background-image: url("/shared/cslseq_Neffy_shared_resources/img/how-to-use-steps/2o.png");
+}
+.step-box[data-step="3"] {
+  left: 72%;
+  background-image: url("/shared/cslseq_Neffy_shared_resources/img/how-to-use-steps/3c.png");
+}
+.step-box[data-step="3"].active {
+  background-image: url("/shared/cslseq_Neffy_shared_resources/img/how-to-use-steps/3o.png");
+}
+
+.step-btn {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  z-index: 999;
 }
 
 .main-content h2 {
@@ -316,14 +293,10 @@ body {
   justify-content: center;
   color: white;
   text-align: center;
-  background-color: #ec2027;
   border-radius: 100px;
   padding: 7px 20px;
   margin-left: auto;
   text-transform: uppercase;
-  box-shadow: inset 0 0 0 1px white, 0 2px 6px rgba(0, 0, 0, 0.2),
-    0 1px 2px rgba(0, 0, 0, 0.35);
-  cursor: pointer;
 }
 
 [data-request]:after {
@@ -347,7 +320,6 @@ body {
   height: 40px;
   right: 20px;
   top: 165px;
-  cursor: pointer;
   display: none;
 }
 .request-count:before {
@@ -402,11 +374,11 @@ body {
   top: 85px;
   right: 28px;
 }
-.overlay [class*="ref-link"] {
+.overlay [class*=ref-link] {
   height: 25px;
   left: 100px;
 }
-.overlay [class*="ref-link"].pdfs {
+.overlay [class*=ref-link].pdfs {
   width: 34px;
   height: auto;
   left: auto;
@@ -414,12 +386,12 @@ body {
   top: 199px;
   background: none;
 }
-.overlay [class*="ref-link"].pdfs a {
+.overlay [class*=ref-link].pdfs a {
   display: block;
   height: 35px;
   margin-bottom: 4px;
 }
-.overlay [class*="study-link"] {
+.overlay [class*=study-link] {
   width: 170px;
   height: 30px;
   top: 190px;
@@ -524,7 +496,7 @@ body {
   position: relative;
 }
 .main-menu > li:first-child {
-  width: 6%;
+  width: 6.2%;
   margin-left: 5%;
 }
 .main-menu > li:nth-child(9) {
@@ -548,7 +520,6 @@ body {
   background-repeat: no-repeat;
   background-position: bottom center;
   z-index: 999;
-  cursor: pointer;
   transition: transform 0.3s ease;
 }
 .submenu-img.active {
@@ -576,7 +547,6 @@ body {
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
-  cursor: pointer;
   border-bottom: 1px solid #ccc;
 }
 
@@ -604,7 +574,6 @@ body {
   left: 70px;
   width: 690px;
   height: 68px;
-  cursor: pointer;
 }
 .opensub.bk {
   width: 55px;
@@ -716,8 +685,7 @@ input {
 .bk-close.disabled {
   display: none;
 }
-.bk-close:before,
-.bk-close:after {
+.bk-close:before, .bk-close:after {
   background-color: #9b9596;
 }
 
@@ -730,10 +698,7 @@ input {
 .btn.study {
   right: 6.5%;
 }
-.btn.ref,
-.btn.study-ref,
-.btn.study {
-  background-color: rgba(0, 255, 24, 0.5);
+.btn.ref, .btn.study-ref, .btn.study {
   width: 5.5%;
   height: 7.5%;
   right: 0;
@@ -745,7 +710,6 @@ input {
   background-size: contain;
   background-repeat: no-repeat;
   background-position: center;
-  cursor: pointer;
 }
 
 .btn-toggle-default {
@@ -759,8 +723,7 @@ input {
   height: 20%;
 }
 
-.popup .back,
-.popup-default {
+.popup .back, .popup-default {
   top: 56px;
   right: 56px;
 }
