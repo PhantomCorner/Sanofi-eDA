@@ -48,7 +48,7 @@ strong {
 	transition-duration: 0.4s;
 }
 %debug {
-	background-color: rgba(magenta, 0.5);
+	background-color: rgba(magenta, 0.25);
 	&.disabled {
 		background-color: rgba(grey, 0);
 	}
