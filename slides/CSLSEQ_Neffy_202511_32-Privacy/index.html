@@ -90,11 +90,15 @@
 
 		// display input
 		$(".saveEmail").on("tap", function () {
-			const emailValue = $(".toggle-input").val();
-			if (emailValue) {
-				alert("Email: " + emailValue);
-			} else {
+			const emailValue = $(".toggle-input").val().trim();
+			const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+			if (!emailValue) {
 				alert("Please enter an email address");
+			} else if (!emailRegex.test(emailValue)) {
+				alert("Please enter a valid email address");
+			} else {
+				alert("Email: " + emailValue);
 			}
 		});
 
