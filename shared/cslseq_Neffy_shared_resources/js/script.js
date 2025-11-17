@@ -180,28 +180,6 @@ function handleNavigation() {
     }
   });
 
-  // Monitor input field changes
-  $(".toggle-input").on("input", function () {
-    const emailValue = $(this).val().trim();
-    if (emailValue) {
-      // Add active class if there's input
-      $(".btn-toggle-default").addClass("active");
-    } else {
-      // Remove active class if input is empty
-      $(".btn-toggle-default").removeClass("active");
-    }
-  });
-
-  // Save email button click handler
-  $(".saveEmail").on("tap", function () {
-    const emailValue = $(".toggle-input").val();
-    if (emailValue) {
-      alert("Email: " + emailValue);
-    } else {
-      alert("Please enter an email address");
-    }
-  });
-
   // add class if current slide is popup
   if (popups.indexOf(filename) !== -1) {
     slide.addClass("mode-popup");
@@ -214,20 +192,6 @@ function handleNavigation() {
     slide.find(".ref").addClass("disabled");
   }
 }
-
-// for how to use steps
-$("[data-step-toggle]").on("tap", function (e) {
-  e.preventDefault();
-  e.stopPropagation();
-
-  var stepNum = $(this).attr("data-step-toggle");
-  var stepBox = $('.step-box[data-step="' + stepNum + '"]');
-  var stepBtn = $(this);
-
-  // Toggle active state for individual step box
-  stepBox.toggleClass("active");
-  stepBtn.toggleClass("active");
-});
 
 function getNavigationIndex(isNext) {
   const override = navigationOverrides[filename],
