@@ -111,7 +111,20 @@
 	<script type="text/javascript" src="./shared/js/touchy.js"></script>
 	<script type="text/javascript" src="./shared/js/script.js"></script>
 	<script type="text/javascript" src="./shared/js/veeva-library.js"></script>
+	<script>
+		$("[data-step-toggle]").on("tap", function (e) {
+			e.preventDefault();
+			e.stopPropagation();
 
+			var stepNum = $(this).attr("data-step-toggle");
+			var stepBox = $('.step-box[data-step="' + stepNum + '"]');
+			var stepBtn = $(this);
+
+			// Toggle active state for individual step box
+			stepBox.toggleClass("active");
+			stepBtn.toggleClass("active");
+		});
+	</script>
 
 </body>
 
