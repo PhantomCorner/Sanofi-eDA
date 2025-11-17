@@ -75,7 +75,30 @@
 	<script type="text/javascript" src="./shared/js/touchy.js"></script>
 	<script type="text/javascript" src="./shared/js/script.js"></script>
 	<script type="text/javascript" src="./shared/js/veeva-library.js"></script>
+	<script>
+		// input field changes
+		$(".toggle-input").on("input", function () {
+			const emailValue = $(this).val().trim();
+			if (emailValue) {
+				// Add active class if there's input
+				$(".btn-toggle-default").addClass("active");
+			} else {
+				// Remove active class if input is empty
+				$(".btn-toggle-default").removeClass("active");
+			}
+		});
 
+		// display input
+		$(".saveEmail").on("tap", function () {
+			const emailValue = $(".toggle-input").val();
+			if (emailValue) {
+				alert("Email: " + emailValue);
+			} else {
+				alert("Please enter an email address");
+			}
+		});
+
+	</script>
 </body>
 
 </html>

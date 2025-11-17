@@ -9,6 +9,57 @@
 	<title>CSL Seqirus | Neffy</title>
 	<link rel="stylesheet" type="text/css" href="./shared/css/styles.css" />
 	<style>
+		.step-box {
+			position: absolute;
+			top: 23%;
+			width: 20%;
+			height: 43%;
+			background-size: cover;
+			background-position: top center;
+			background-repeat: no-repeat;
+			z-index: 50;
+		}
+
+		.step-box.active {
+			height: 60%;
+		}
+
+		.step-box[data-step="1"] {
+			left: 28%;
+			background-image: url('./shared/img/how-to-use-steps/1c.png');
+		}
+
+		.step-box[data-step="1"].active {
+			background-image: url('./shared/img/how-to-use-steps/1o.png');
+		}
+
+		.step-box[data-step="2"] {
+			left: 50%;
+			background-image: url('./shared/img/how-to-use-steps/2c.png');
+		}
+
+		.step-box[data-step="2"].active {
+			background-image: url('./shared/img/how-to-use-steps/2o.png');
+		}
+
+		.step-box[data-step="3"] {
+			left: 72%;
+			background-image: url('./shared/img/how-to-use-steps/3c.png');
+		}
+
+		.step-box[data-step="3"].active {
+			background-image: url('./shared/img/how-to-use-steps/3o.png');
+		}
+
+		.step-btn {
+			position: absolute;
+			bottom: 0;
+			left: 40%;
+			width: 40px;
+			height: 40px;
+			z-index: 999;
+		}
+
 		.btn {
 			width: 40px;
 			height: 55px;
@@ -16,22 +67,6 @@
 			bottom: 32%;
 			min-width: 0 !important;
 		}
-
-		.step1 {
-			left: 35.5%;
-			bottom: 32%;
-		}
-
-		.step2 {
-			left: 58%;
-			bottom: 32%;
-		}
-
-		.step3 {
-			left: 80.5%;
-			bottom: 32%;
-		}
-
 
 		.LRvsRR {
 			width: 200px;
