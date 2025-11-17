@@ -57,6 +57,20 @@
 			z-index: -1;
 			top: 84px;
 		}
+
+		.btn-toggle {
+			background-size: contain;
+			background-repeat: no-repeat;
+			background-position: center;
+		}
+
+		.btn-toggle-default {
+			background-image: url("./img/consent/off.png");
+		}
+
+		.btn-toggle-default.active {
+			background-image: url("./img/consent/on.png");
+		}
 	</style>
 </head>
 
@@ -65,7 +79,7 @@
 		<span class="btn url"><a href="https://privacy.csl.com/"></a></span>
 		<span class="btn bt1 saveEmail"></span>
 		<span class="btn bt2 btn-toggle btn-toggle-default"></span>
-		<input type="text" class="toggle-input" placeholder="Email address" />
+		<input name="email" type="text" class="toggle-input" placeholder="Email address" />
 		<div class="overlay">
 			<div class="content"><span class="close"></span></div>
 		</div>
