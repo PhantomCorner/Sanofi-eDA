@@ -23,6 +23,9 @@ form .mail:after,
 [data-request]:after {
 	background-size: 100% auto;
 	background-repeat: no-repeat;
+.back, .overlay, .request-count:before, form .mail:after, [data-request]:after {
+  background-size: 100% auto;
+  background-repeat: no-repeat;
 }
 
 .abs,
@@ -58,6 +61,9 @@ form .mail:after,
 body ::-webkit-scrollbar-thumb {
 	-webkit-transition: all 0.3s ease-out;
 	transition: all 0.3s ease-out;
+.overlay, body ::-webkit-scrollbar-thumb {
+  -webkit-transition: all 0.3s ease-out;
+  transition: all 0.3s ease-out;
 }
 
 [data-request]:after {
@@ -115,6 +121,9 @@ body ::-webkit-scrollbar-thumb {
 .main-content .mat-list {
 	display: -webkit-flex;
 	display: flex;
+.request-count i, .main-content .action .btn-send, .main-content .action, .main-content .mat-list .title, .main-content .mat-list > li, .main-content .mat-list {
+  display: -webkit-flex;
+  display: flex;
 }
 
 [data-request]:after {
@@ -140,6 +149,14 @@ body ::-webkit-scrollbar-thumb {
 	padding: 0;
 	border: 1px solid rgba(255, 255, 255, 0.85);
 	border-radius: 50%;
+.bk-close, .overlay .video .close {
+  right: 25px;
+  top: 95px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
 }
 .bk-close:before,
 .overlay .video .close:before,
@@ -154,16 +171,44 @@ body ::-webkit-scrollbar-thumb {
 	right: 0;
 	margin: auto;
 	background-color: white;
+.bk-close:before, .overlay .video .close:before, .bk-close:after, .overlay .video .close:after {
+  content: "";
+  width: 68%;
+  height: 1px;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  background-color: white;
 }
 .bk-close:after,
 .overlay .video .close:after {
 	transform: rotate(45deg);
 	background-color: rgba(255, 255, 255, 0.9);
+.bk-close:after, .overlay .video .close:after {
+  transform: rotate(45deg);
+  background-color: rgba(255, 255, 255, 0.9);
 }
 .bk-close:before,
 .overlay .video .close:before {
 	transform: rotate(-45deg);
 	background-color: rgba(255, 255, 255, 0.9);
+.bk-close:before, .overlay .video .close:before {
+  transform: rotate(-45deg);
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.abs, .btn, .btn-nav,
+.close,
+.back,
+.back-default,
+.btn-ref,
+.bg-toggle, .secondary-nav,
+.subslides, .opensub, .main-menu, .sitemap, .cslb-logo, .overlay,
+.content, .request-count i, .btn-request:after, form .mail:after, .bk-close, .overlay .video .close, .bk-close:before, .overlay .video .close:before, .bk-close:after, .overlay .video .close:after {
+  position: absolute;
+  z-index: 2;
 }
 
 * {
@@ -220,12 +265,21 @@ html {
 	font-family: 'Montserrat-Regular', 'Helvetica Neue', 'HelveticaNeue',
 		Helvetica, Arial, sans-serif;
 	color: #57575a;
+  height: 100%;
+  width: 100%;
+  position: relative;
+  font-size: 18px;
+  line-height: 1.1em;
+  font-family: "Montserrat-Regular", "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
+  color: #57575a;
 }
 
 body ::-webkit-scrollbar-thumb {
 	cursor: pointer;
 	border-radius: 10px;
 	background: #c9777f;
+  border-radius: 10px;
+  background: #c9777f;
 }
 body ::-webkit-scrollbar-track {
 	background: #efd0d3;
@@ -254,13 +308,79 @@ body {
 	background-repeat: no-repeat;
 	background-size: 100% auto;
 }
+.slide::before {
+  content: "";
+  position: absolute;
+  bottom: 7.2%;
+  left: 0;
+  width: 100%;
+  height: 20%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.slide.submenu-open::before {
+  opacity: 1;
+  visibility: visible;
+}
 .slide > div.main-content {
 	margin: 200px 20px 0 48px;
 	max-height: 500px;
 	position: relative;
+  margin: 200px 20px 0 48px;
+  max-height: 500px;
+  position: relative;
+  z-index: 2;
 }
 .slide.bg-toggle {
-	background-image: url('../../img/bg-2.png');
+  background-image: url("../../img/bg-2.png");
+}
+
+.step-box {
+  position: absolute;
+  top: 23%;
+  width: 20%;
+  height: 43%;
+  background-size: cover;
+  background-position: top center;
+  background-repeat: no-repeat;
+}
+.step-box.active {
+  height: 60%;
+}
+.step-box[data-step="1"] {
+  left: 28%;
+  background-image: url("/shared/cslseq_Neffy_shared_resources/img/how-to-use-steps/1c.png");
+}
+.step-box[data-step="1"].active {
+  background-image: url("/shared/cslseq_Neffy_shared_resources/img/how-to-use-steps/1o.png");
+}
+.step-box[data-step="2"] {
+  left: 50%;
+  background-image: url("/shared/cslseq_Neffy_shared_resources/img/how-to-use-steps/2c.png");
+}
+.step-box[data-step="2"].active {
+  background-image: url("/shared/cslseq_Neffy_shared_resources/img/how-to-use-steps/2o.png");
+}
+.step-box[data-step="3"] {
+  left: 72%;
+  background-image: url("/shared/cslseq_Neffy_shared_resources/img/how-to-use-steps/3c.png");
+}
+.step-box[data-step="3"].active {
+  background-image: url("/shared/cslseq_Neffy_shared_resources/img/how-to-use-steps/3o.png");
+}
+
+.step-btn {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  z-index: 999;
 }
 
 .main-content h2 {
@@ -325,6 +445,16 @@ body {
 	box-shadow: inset 0 0 0 1px white, 0 2px 6px rgba(0, 0, 0, 0.2),
 		0 1px 2px rgba(0, 0, 0, 0.35);
 	cursor: pointer;
+  min-width: 120px;
+  font-size: 0.9em;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+  border-radius: 100px;
+  padding: 7px 20px;
+  margin-left: auto;
+  text-transform: uppercase;
 }
 
 [data-request]:after {
@@ -350,6 +480,11 @@ body {
 	top: 165px;
 	cursor: pointer;
 	display: none;
+  width: 40px;
+  height: 40px;
+  right: 20px;
+  top: 165px;
+  display: none;
 }
 .request-count:before {
 	content: '';
@@ -406,6 +541,9 @@ body {
 .overlay [class*='ref-link'] {
 	height: 25px;
 	left: 100px;
+.overlay [class*=ref-link] {
+  height: 25px;
+  left: 100px;
 }
 .overlay [class*='ref-link'].pdfs {
 	width: 34px;
@@ -414,17 +552,33 @@ body {
 	right: 88px;
 	top: 199px;
 	background: none;
+.overlay [class*=ref-link].pdfs {
+  width: 34px;
+  height: auto;
+  left: auto;
+  right: 88px;
+  top: 199px;
+  background: none;
 }
 .overlay [class*='ref-link'].pdfs a {
 	display: block;
 	height: 35px;
 	margin-bottom: 4px;
+.overlay [class*=ref-link].pdfs a {
+  display: block;
+  height: 35px;
+  margin-bottom: 4px;
 }
 .overlay [class*='study-link'] {
 	width: 170px;
 	height: 30px;
 	top: 190px;
 	left: 100px;
+.overlay [class*=study-link] {
+  width: 170px;
+  height: 30px;
+  top: 190px;
+  left: 100px;
 }
 .overlay .txt {
 	display: none;
@@ -462,17 +616,14 @@ body {
 	top: 80px;
 	left: 94px;
 }
-
 .study-tab.tab-2 {
 	width: 235px;
 	left: 236px;
 }
-
 .study-tab.tab-3 {
 	width: 186px;
 	left: 472px;
 }
-
 .study-tab.tab-4 {
 	width: 214px;
 	left: 660px;
@@ -500,42 +651,6 @@ body {
 	padding-top: 15.5%;
 }
 
-/*.ref {
-	background: url(../../img/ref.png) 0 0 no-repeat;
-	background-size: 100% auto;
-	[class*='study-link'] {
-		display: none;
-	}
-	 .close {
-    top: 330px;
-    left: 705px;
-  }
-}*/
-/* .study {
-	background: url(../../img/study.png) 0 0 no-repeat;
-	background-size: 100% auto;
-	[class*='ref-link'] {
-		display: none;
-	}
-	&.overflow {
-		.txt {
-			display: block;
-			@extend .abs;
-			width: 880px;
-			height: 440px;
-			top: 183px;
-			left: 80px;
-			overflow-y: auto;
-			> span {
-				display: block;
-				width: 100%;
-				height: 1150px;
-				background: url(../../img/study-txt.png) 0 0 no-repeat;
-				background-size: 100% auto;
-			}
-		}
-	}
-} */
 .notes {
 	width: 60px;
 	height: 50px;
@@ -566,22 +681,19 @@ body {
 .main-menu > li:first-child {
 	width: 6%;
 	margin-left: 5%;
+  width: 6.2%;
+  margin-left: 5%;
 }
-
 .main-menu > li:nth-child(9) {
 	width: 6.6%;
 }
 .main-menu > li:nth-child(10) {
 	width: 6.6%;
 }
-/* .main-menu > li:last-child {
-  width: 6.6%;
-} */
 .main-menu > li.disabled {
 	background-color: rgba(255, 255, 255, 0.5);
 }
 
-/* Sub-menu */
 .submenu-img {
 	position: absolute;
 	bottom: 100%;
@@ -595,11 +707,25 @@ body {
 	z-index: 999;
 	cursor: pointer;
 	transition: transform 0.3s ease;
+  position: absolute;
+  bottom: 97%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("../img/submenu/open.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  z-index: 999;
+  transition: transform 0.3s ease;
 }
-
 .submenu-img.active {
-	transform: translateY(-100px);
-	background-image: url('../img/submenu/close.png');
+  transform: translateY(-100px);
+  background-image: url("../img/submenu/close.png");
+}
+.submenu-img.active ~ .submenu-options {
+  display: flex;
+  flex-direction: column;
 }
 
 .submenu-options {
@@ -610,6 +736,13 @@ body {
 	height: 100px;
 	z-index: 999;
 	display: none;
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  z-index: 998;
+  display: none;
 }
 
 .submenu-img.active ~ .submenu-options {
@@ -625,11 +758,19 @@ body {
 	background-position: center;
 	cursor: pointer;
 	border-bottom: 1px solid #ccc;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-bottom: 1px solid #ccc;
 }
 
 /* === sub options for neffy === */
 .submenu-option-1[data-submenu='3'] {
 	background-image: url('../img/neffy-submenu/Reliable.png');
+.submenu-option-1[data-submenu="3"] {
+  background-image: url("../img/neffy-submenu/Reliable.png");
 }
 
 .submenu-option-2[data-submenu='3'] {
@@ -638,6 +779,8 @@ body {
 /* === sub options for Efficacy === */
 .submenu-option-1[data-submenu='4'] {
 	background-image: url('../img/efficacy-submenu/RWE.png');
+.submenu-option-1[data-submenu="4"] {
+  background-image: url("../img/efficacy-submenu/RWE.png");
 }
 
 .submenu-option-2[data-submenu='4'] {
@@ -646,27 +789,30 @@ body {
 /* === sub options for how to use === */
 .submenu-option-1[data-submenu='7'] {
 	background-image: url('../img/how-to-use-submenu/Dosage.png');
+.submenu-option-1[data-submenu="7"] {
+  background-image: url("../img/how-to-use-submenu/Dosage.png");
 }
 
 .submenu-option-2[data-submenu='7'] {
 	background-image: url('../img/how-to-use-submenu/Instructions.png');
+.submenu-option-2[data-submenu="3"] {
+  background-image: url("../img/neffy-submenu/Intravail.png");
+}
+.submenu-option-2[data-submenu="4"] {
+  background-image: url("../img/efficacy-submenu/Oral.png");
+}
+.submenu-option-2[data-submenu="7"] {
+  background-image: url("../img/how-to-use-submenu/Instructions.png");
 }
 
-/* .pathway-immuno {
-  .menu {
-    > li {
-      &.icon:after {
-        top: 8px;
-        background-position: center -57px;
-      }
-    }
-  }
-} */
 .opensub {
 	left: 70px;
 	width: 690px;
 	height: 68px;
 	cursor: pointer;
+  left: 70px;
+  width: 690px;
+  height: 68px;
 }
 .opensub.bk {
 	width: 55px;
@@ -714,47 +860,6 @@ body {
 	opacity: 1;
 }
 
-/* .submenu {
-  @extend .abs;
-  bottom: 53px;
-  top: auto;
-  height: 42px;
-  width: 100%;
-  > li {
-    @extend %debug;
-    display: inline-block;
-    height: 100%;
-    width: 150px;
-    margin-right: 4px;
-  }
-
-  &.efficacy {
-    padding-left: 45px;
-    > li {
-      width: 68px;
-      margin-right: 0;
-      // background-color: rgba(black, 0.15);
-      &:nth-child(1) {
-        width: 110px;
-      }
-      &:nth-child(2) {
-        margin-left: 32px;
-        width: 110px;
-      }
-      &:nth-child(3) {
-        margin-left: 2px;
-        width: 110px;
-      }
-      &:nth-child(4) {
-        margin-left: 30px;
-        width: 70px;
-      }
-      &:nth-child(6) {
-        width: 66px;
-      }
-    }
-  }
-} */
 input {
 	display: block;
 	width: 100%;
@@ -822,6 +927,8 @@ input {
 .bk-close:before,
 .bk-close:after {
 	background-color: #9b9596;
+.bk-close:before, .bk-close:after {
+  background-color: #9b9596;
 }
 
 .btn {
@@ -843,22 +950,27 @@ input {
 	min-width: inherit;
 	/* bottom: 11%; */
 	bottom: auto;
+.btn.ref, .btn.study-ref, .btn.study {
+  width: 5.5%;
+  height: 7.5%;
+  right: 0;
+  min-width: inherit;
+  bottom: auto;
 }
 
-/* Toggle button  */
 .btn-toggle {
 	background-size: contain;
 	background-repeat: no-repeat;
 	background-position: center;
 	cursor: pointer;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
-/* off button background */
 .btn-toggle-default {
 	background-image: url('../img/consent/off.png');
 }
-
-/* on button background */
 .btn-toggle-default.active {
 	background-image: url('../img/consent/on.png');
 }
@@ -871,10 +983,18 @@ input {
 .back-default {
 	top: 56px;
 	right: 56px;
+.popup .back, .popup-default {
+  top: 56px;
+  right: 56px;
 }
-
 .popup .back {
 	background-image: none;
+}
+
+.back-default {
+  top: 56px;
+  right: 56px;
+  z-index: 1;
 }
 
 .mode-popup .main-menu,

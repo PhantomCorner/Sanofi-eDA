@@ -22,11 +22,11 @@ var popup = $(".popup"),
 var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_01-Home",
     "CSLSEQ_Neffy_202511_05-Unmet-Need",
-    "CSLSEQ_Neffy_202511_97-Neffy-Menu",
-    "CSLSEQ_Neffy_202511_98-Efficacy-Menu",
+    "CSLSEQ_Neffy_202511_07-Neffy-Reliable-Device",
+    "CSLSEQ_Neffy_202511_10-Efficacy-RWE",
     "CSLSEQ_Neffy_202511_18-Safety",
     "CSLSEQ_Neffy_202511_20-Convenience",
-    "CSLSEQ_Neffy_202511_23-How-To-Use",
+    "CSLSEQ_Neffy_202511_23-How-To-Use-Dosage",
     "CSLSEQ_Neffy_202511_29-Summary",
     "CSLSEQ_Neffy_202511_31-PI",
   ],
@@ -40,7 +40,6 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_15-Efficacy-RWE-Absorbed-Regardless",
     "CSLSEQ_Neffy_202511_18-Safety",
     "CSLSEQ_Neffy_202511_20-Convenience",
-    "CSLSEQ_Neffy_202511_23-How-To-Use",
     "CSLSEQ_Neffy_202511_23-How-To-Use-Dosage",
     "CSLSEQ_Neffy_202511_24-How-To-Use-Instructions",
     "CSLSEQ_Neffy_202511_25-How-To-Use-Instructions-Step1",
@@ -131,10 +130,10 @@ function handleNavigation() {
     if (!overlay.hasClass("show") && !$this.hasClass("disabled")) {
       var itemidx = mainMenuItems.index($this);
 
-      // Disable menu items for neffy, efficacy, how to use
-      if (itemidx === 2 || itemidx === 3 || itemidx === 6) {
-        return false; // Prevent navigation
-      }
+      // // Disable menu items for neffy, efficacy, how to use
+      // if (itemidx === 2 || itemidx === 3 || itemidx === 6) {
+      //   return false; // Prevent navigation
+      // }
 
       itemidx > topLevelNavigation.length
         ? (itemidx -= topLevelNavigation.length)
@@ -163,6 +162,13 @@ function handleNavigation() {
   $(".submenu-img").on("tap", function (e) {
     e.stopPropagation();
     $(this).toggleClass("active");
+
+    // Check if any submenu is active and toggle slide background
+    if ($(".submenu-img.active").length > 0) {
+      $(".slide").addClass("submenu-open");
+    } else {
+      $(".slide").removeClass("submenu-open");
+    }
   });
 
   // sub menu options navigation to data slide
@@ -208,6 +214,20 @@ function handleNavigation() {
     slide.find(".ref").addClass("disabled");
   }
 }
+
+// for how to use steps
+$("[data-step-toggle]").on("tap", function (e) {
+  e.preventDefault();
+  e.stopPropagation();
+
+  var stepNum = $(this).attr("data-step-toggle");
+  var stepBox = $('.step-box[data-step="' + stepNum + '"]');
+  var stepBtn = $(this);
+
+  // Toggle active state for individual step box
+  stepBox.toggleClass("active");
+  stepBtn.toggleClass("active");
+});
 
 function getNavigationIndex(isNext) {
   const override = navigationOverrides[filename],
@@ -303,6 +323,7 @@ slide.on("tap", "[data-slide]", function () {
         url = "14-Who-Can-Be-Treated-Refs";
       } else if (
         // how to use instructions series shares one refs page
+        filename.indexOf("_23-How-To-Use-Dosage") !== -1 ||
         filename.indexOf("_24-How-To-Use-Instructions") !== -1 ||
         filename.indexOf("_25-How-To-Use-Instructions") !== -1 ||
         filename.indexOf("_26-How-To-Use-Instructions") !== -1 ||
