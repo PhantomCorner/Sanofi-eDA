@@ -826,20 +826,6 @@ input {
   }
 }
 
-.btn-toggle {
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-}
-
-.btn-toggle-default {
-  background-image: url("../img/consent/off.png");
-
-  &.active {
-    background-image: url("../img/consent/on.png");
-  }
-}
-
 .link {
   height: 20%;
 }
