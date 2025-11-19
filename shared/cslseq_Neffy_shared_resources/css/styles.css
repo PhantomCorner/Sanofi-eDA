@@ -13,25 +13,6 @@
   transition-duration: 0.4s;
 }
 
-.btn, .btn-nav,
-.close,
-.back,
-.back-default,
-.btn-ref,
-.bg-toggle, .subslides, .secondary-nav > li, .opensub, .main-menu > li, .notes, .sitemap > li, .overlay [class*=study-link], .overlay [class*=ref-link].pdfs a, .overlay [class*=ref-link], .cslb-logo, .main-content .mat-list > li {
-  border-left: 1px solid white;
-  border-right: 1px solid white;
-  background-color: rgba(255, 0, 255, 0.5);
-}
-.disabled.btn, .disabled.btn-nav,
-.disabled.close,
-.disabled.back,
-.disabled.back-default,
-.disabled.btn-ref,
-.disabled.bg-toggle, .disabled.subslides, .secondary-nav > li.disabled, .disabled.opensub, .main-menu > li.disabled, .disabled.notes, .sitemap > li.disabled, .overlay .disabled[class*=study-link], .overlay [class*=ref-link].pdfs a.disabled, .overlay .disabled[class*=ref-link], .disabled.cslb-logo, .main-content .mat-list > li.disabled {
-  background-color: rgba(128, 128, 128, 0);
-}
-
 .request-count i, .main-content .action .btn-send, .main-content .action, .main-content .mat-list .title, .main-content .mat-list > li, .main-content .mat-list {
   display: -webkit-flex;
   display: flex;

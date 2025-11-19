@@ -25,12 +25,12 @@ $color-gray-light: #9b9596;
 }
 
 %debug {
-  border-left: 1px solid white;
-  border-right: 1px solid white;
-  background-color: rgba(magenta, 0.5);
-  &.disabled {
-    background-color: rgba(grey, 0);
-  }
+  // border-left: 1px solid white;
+  // border-right: 1px solid white;
+  // background-color: rgba(magenta, 0.5);
+  // &.disabled {
+  //   background-color: rgba(grey, 0);
+  // }
 }
 
 %flex {
