@@ -278,11 +278,6 @@ slide.on("tap", "[data-slide]", function () {
     case "ref":
       // overrides
       if (
-        filename.indexOf("_14-Active") !== -1 ||
-        filename.indexOf("_14-Severe") !== -1
-      ) {
-        url = "14-Who-Can-Be-Treated-Refs";
-      } else if (
         // rwe data slides share one refs page
         filename.indexOf("_11-Efficacy-RWE-Rapid-Effects-Adult-PD-Data") !==
           -1 ||
@@ -294,10 +289,15 @@ slide.on("tap", "[data-slide]", function () {
           -1
       ) {
         url = "11-Efficacy-RWE-Rapid-Effects-Adult-PD-Data-Refs";
+      } else if (
+        // how to use instructions slides share one refs page
+        filename.indexOf("_26-How-To-Use-Instructions-LRvsRR") !== -1 ||
+        filename.indexOf("_23-How-To-Use-Dosage") !== -1
+      ) {
+        url = "24-How-To-Use-Instructions-Refs";
       } else {
         url = filename.replace(projectprefix, "") + "-Refs";
       }
-
       break;
     case "study":
       url = "09-Advocate-Study";
