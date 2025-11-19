@@ -102,6 +102,10 @@
 			}
 		});
 
+		$(".btn-toggle-default").on("tap", function () {
+			$(this).toggleClass("active");
+		});
+
 		// display input
 		$(".saveEmail").on("tap", function () {
 			const emailValue = $(".toggle-input").val().trim();

@@ -456,9 +456,9 @@ body {
 
 .submenu-img {
   position: absolute;
-  bottom: 97%;
-  left: 0;
-  width: 100%;
+  bottom: 96.5%;
+  left: 1.5%;
+  width: 99%;
   height: 100%;
   background-image: url("../img/submenu/open.png");
   background-size: contain;
@@ -476,11 +476,19 @@ body {
   flex-direction: column;
 }
 
+.main-menu > li:nth-child(7) .submenu-img {
+  left: 0%;
+}
+
+.main-menu > li:nth-child(7) .submenu-options {
+  left: 0%;
+}
+
 .submenu-options {
   position: absolute;
-  bottom: 100%;
-  left: 0;
-  width: 100%;
+  bottom: 96%;
+  left: 1.5%;
+  width: 99%;
   height: 100px;
   z-index: 998;
   display: none;
@@ -663,10 +671,20 @@ input {
   background-image: none;
 }
 
+.mode-popup .main-menu > li:nth-child(10) {
+  pointer-events: none;
+}
+.mode-popup .back,
+.mode-popup .back-default,
+.mode-popup .close {
+  z-index: 9999;
+  pointer-events: auto;
+}
+
 .back-default {
   top: 56px;
   right: 56px;
-  z-index: 1;
+  z-index: 9999;
 }
 
 .bk-mode .back {
