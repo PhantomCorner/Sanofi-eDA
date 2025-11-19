@@ -282,14 +282,17 @@ slide.on("tap", "[data-slide]", function () {
       ) {
         url = "14-Who-Can-Be-Treated-Refs";
       } else if (
-        // how to use instructions series shares one refs page
-        filename.indexOf("_23-How-To-Use-Dosage") !== -1 ||
-        filename.indexOf("_24-How-To-Use-Instructions") !== -1 ||
-        filename.indexOf("_25-How-To-Use-Instructions") !== -1 ||
-        filename.indexOf("_26-How-To-Use-Instructions") !== -1 ||
-        filename.indexOf("_27-How-To-Use-Instructions") !== -1
+        // rwe data slides share one refs page
+        filename.indexOf("_11-Efficacy-RWE-Rapid-Effects-Adult-PD-Data") !==
+          -1 ||
+        filename.indexOf(
+          "_12-Efficacy-RWE-Rapid-Effects-Paediatric-PD-Data"
+        ) !== -1 ||
+        filename.indexOf("_13-Efficacy-RWE-Rapid-Effects-PK-Data") !== -1 ||
+        filename.indexOf("_14-Efficacy-RWE-Rapid-Effects-Rhinitis-PK-Data") !==
+          -1
       ) {
-        url = "24-How-To-Use-Instructions-Refs";
+        url = "11-Efficacy-RWE-Rapid-Effects-Adult-PD-Data-Refs";
       } else {
         url = filename.replace(projectprefix, "") + "-Refs";
       }
