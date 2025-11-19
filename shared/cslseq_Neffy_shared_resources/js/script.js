@@ -61,6 +61,7 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_18-Safety-Refs",
     "CSLSEQ_Neffy_202511_20-Convenience-Pocket-Sized",
     "CSLSEQ_Neffy_202511_20-Convenience-Refs",
+    "CSLSEQ_Neffy_202511_23-How-To-Use-Dosage-Refs",
     "CSLSEQ_Neffy_202511_24-How-To-Use-Instructions-Refs",
     "CSLSEQ_Neffy_202511_26-How-To-Use-Instructions-LRvsRR",
     "CSLSEQ_Neffy_202511_27-How-To-Use-Instructions-Video",
