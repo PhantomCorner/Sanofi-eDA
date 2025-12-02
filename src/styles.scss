@@ -33,6 +33,22 @@ $color-gray-light: #9b9596;
   // }
 }
 
+%disable-ref {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 1%;
+    width: 100%;
+    height: 100%;
+    background-color: rgba($color-gray-light, 0.5);
+    pointer-events: none;
+    z-index: 100;
+  }
+}
+
 %flex {
   display: -webkit-flex;
   display: flex;
@@ -584,6 +600,14 @@ body {
     &.disabled {
       background-color: rgba(white, 0.5);
     }
+  }
+}
+
+// if a page has no ref, apply grey overlay to last li item
+.no-ref {
+  .main-menu > li:nth-child(10) {
+    @extend %disable-ref;
+    pointer-events: none;
   }
 }
 
