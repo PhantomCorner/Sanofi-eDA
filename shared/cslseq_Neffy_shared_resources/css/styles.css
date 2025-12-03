@@ -1,9 +1,14 @@
-.back, .overlay, .request-count:before, form .mail:after, [data-request]:after {
+.back,
+.overlay,
+.request-count:before,
+form .mail:after,
+[data-request]:after {
   background-size: 100% auto;
   background-repeat: no-repeat;
 }
 
-.overlay, body ::-webkit-scrollbar-thumb {
+.overlay,
+body ::-webkit-scrollbar-thumb {
   -webkit-transition: all 0.3s ease-out;
   transition: all 0.3s ease-out;
 }
@@ -28,7 +33,12 @@
   z-index: 100;
 }
 
-.request-count i, .main-content .action .btn-send, .main-content .action, .main-content .mat-list .title, .main-content .mat-list > li, .main-content .mat-list {
+.request-count i,
+.main-content .action .btn-send,
+.main-content .action,
+.main-content .mat-list .title,
+.main-content .mat-list > li,
+.main-content .mat-list {
   display: -webkit-flex;
   display: flex;
 }
@@ -47,7 +57,8 @@
   border-color: white;
 }
 
-.bk-close, .overlay .video .close {
+.bk-close,
+.overlay .video .close {
   right: 25px;
   top: 95px;
   width: 36px;
@@ -56,7 +67,10 @@
   border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 50%;
 }
-.bk-close:before, .overlay .video .close:before, .bk-close:after, .overlay .video .close:after {
+.bk-close:before,
+.overlay .video .close:before,
+.bk-close:after,
+.overlay .video .close:after {
   content: "";
   width: 68%;
   height: 1px;
@@ -67,23 +81,42 @@
   margin: auto;
   background-color: white;
 }
-.bk-close:after, .overlay .video .close:after {
+.bk-close:after,
+.overlay .video .close:after {
   transform: rotate(45deg);
   background-color: rgba(255, 255, 255, 0.9);
 }
-.bk-close:before, .overlay .video .close:before {
+.bk-close:before,
+.overlay .video .close:before {
   transform: rotate(-45deg);
   background-color: rgba(255, 255, 255, 0.9);
 }
 
-.abs, .btn, .btn-nav,
+.abs,
+.btn,
+.btn-nav,
 .close,
 .back,
 .back-default,
 .btn-ref,
-.bg-toggle, .secondary-nav,
-.subslides, .opensub, .main-menu, .sitemap, .cslb-logo, .overlay,
-.content, .request-count i, .btn-request:after, form .mail:after, .bk-close, .overlay .video .close, .bk-close:before, .overlay .video .close:before, .bk-close:after, .overlay .video .close:after {
+.bg-toggle,
+.secondary-nav,
+.subslides,
+.opensub,
+.main-menu,
+.sitemap,
+.cslb-logo,
+.overlay,
+.content,
+.request-count i,
+.btn-request:after,
+form .mail:after,
+.bk-close,
+.overlay .video .close,
+.bk-close:before,
+.overlay .video .close:before,
+.bk-close:after,
+.overlay .video .close:after {
   position: absolute;
   z-index: 2;
 }
@@ -139,7 +172,8 @@ html {
   position: relative;
   font-size: 18px;
   line-height: 1.1em;
-  font-family: "Montserrat-Regular", "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
+  font-family: "Montserrat-Regular", "Helvetica Neue", "HelveticaNeue",
+    Helvetica, Arial, sans-serif;
   color: #57575a;
 }
 
@@ -334,11 +368,11 @@ body {
   top: 85px;
   right: 28px;
 }
-.overlay [class*=ref-link] {
+.overlay [class*="ref-link"] {
   height: 25px;
   left: 100px;
 }
-.overlay [class*=ref-link].pdfs {
+.overlay [class*="ref-link"].pdfs {
   width: 34px;
   height: auto;
   left: auto;
@@ -346,12 +380,12 @@ body {
   top: 199px;
   background: none;
 }
-.overlay [class*=ref-link].pdfs a {
+.overlay [class*="ref-link"].pdfs a {
   display: block;
   height: 35px;
   margin-bottom: 4px;
 }
-.overlay [class*=study-link] {
+.overlay [class*="study-link"] {
   width: 170px;
   height: 30px;
   top: 190px;
@@ -657,7 +691,8 @@ input {
 .bk-close.disabled {
   display: none;
 }
-.bk-close:before, .bk-close:after {
+.bk-close:before,
+.bk-close:after {
   background-color: #9b9596;
 }
 
@@ -670,7 +705,9 @@ input {
 .btn.study {
   right: 6.5%;
 }
-.btn.ref, .btn.study-ref, .btn.study {
+.btn.ref,
+.btn.study-ref,
+.btn.study {
   width: 5.5%;
   height: 7.5%;
   right: 0;
@@ -682,7 +719,8 @@ input {
   height: 20%;
 }
 
-.popup .back, .popup-default {
+.popup .back,
+.popup-default {
   top: 56px;
   right: 56px;
 }

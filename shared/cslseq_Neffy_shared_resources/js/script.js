@@ -385,6 +385,13 @@ function getFragment() {
   });
 }
 
+// Video play button
+$("body").on("tap", ".playVideoBtn", function () {
+  overlay_content.addClass("video");
+  overlay.addClass("show");
+  overlay.find("video")[0].play();
+});
+
 // Slide navigation
 slide.on("swipeleft swiperight", function (e) {
   cleanNavHistory(true);
