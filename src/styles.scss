@@ -25,12 +25,28 @@ $color-gray-light: #9b9596;
 }
 
 %debug {
-  //   border-left: 1px solid white;
-  //   border-right: 1px solid white;
-  //   background-color: rgba(magenta, 0.5);
-  //   &.disabled {
-  //     background-color: rgba(grey, 0);
-  //   }
+  // border-left: 1px solid white;
+  // border-right: 1px solid white;
+  // background-color: rgba(magenta, 0.5);
+  // &.disabled {
+  //   background-color: rgba(grey, 0);
+  // }
+}
+
+%disable-ref {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 1%;
+    width: 100%;
+    height: 100%;
+    background-color: rgba($color-gray-light, 0.5);
+    pointer-events: none;
+    z-index: 100;
+  }
 }
 
 %flex {
@@ -215,14 +231,14 @@ body {
     height: 20%;
     background: linear-gradient(
       to top,
-      rgba($color-black, 0.6),
+      rgba($color-black, 0.5),
       rgba($color-black, 0)
     );
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
     pointer-events: none;
-    z-index: 1;
+    z-index: 9998;
   }
 
   // Show overlay when submenu is open
@@ -587,11 +603,19 @@ body {
   }
 }
 
+// if a page has no ref, apply grey overlay to last li item
+.no-ref {
+  .main-menu > li:nth-child(10) {
+    @extend %disable-ref;
+    pointer-events: none;
+  }
+}
+
 .submenu-img {
   position: absolute;
-  bottom: 97%;
-  left: 0;
-  width: 100%;
+  bottom: 96.5%;
+  left: 1.5%;
+  width: 99%;
   height: 100%;
   background-image: url("../img/submenu/open.png");
   background-size: contain;
@@ -612,11 +636,19 @@ body {
   }
 }
 
+.main-menu > li:nth-child(7) .submenu-img {
+  left: 0%;
+}
+
+.main-menu > li:nth-child(7) .submenu-options {
+  left: 0%;
+}
+
 .submenu-options {
   position: absolute;
-  bottom: 100%;
-  left: 0;
-  width: 100%;
+  bottom: 96%;
+  left: 1.5%;
+  width: 99%;
   height: 100px;
   z-index: 998;
   display: none;
@@ -842,10 +874,23 @@ input {
   }
 }
 
+.mode-popup {
+  .main-menu > li:nth-child(10) {
+    pointer-events: none;
+  }
+
+  .back,
+  .back-default,
+  .close {
+    z-index: 9999;
+    pointer-events: auto;
+  }
+}
+
 .back-default {
   top: 56px;
   right: 56px;
-  z-index: 1;
+  z-index: 9999;
 }
 
 .bk-mode {

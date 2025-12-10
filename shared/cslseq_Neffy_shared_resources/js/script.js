@@ -61,6 +61,7 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_18-Safety-Refs",
     "CSLSEQ_Neffy_202511_20-Convenience-Pocket-Sized",
     "CSLSEQ_Neffy_202511_20-Convenience-Refs",
+    "CSLSEQ_Neffy_202511_23-How-To-Use-Dosage-Refs",
     "CSLSEQ_Neffy_202511_24-How-To-Use-Instructions-Refs",
     "CSLSEQ_Neffy_202511_26-How-To-Use-Instructions-LRvsRR",
     "CSLSEQ_Neffy_202511_27-How-To-Use-Instructions-Video",
@@ -277,23 +278,26 @@ slide.on("tap", "[data-slide]", function () {
     case "ref":
       // overrides
       if (
-        filename.indexOf("_14-Active") !== -1 ||
-        filename.indexOf("_14-Severe") !== -1
+        // rwe data slides share one refs page
+        filename.indexOf("_11-Efficacy-RWE-Rapid-Effects-Adult-PD-Data") !==
+          -1 ||
+        filename.indexOf(
+          "_12-Efficacy-RWE-Rapid-Effects-Paediatric-PD-Data"
+        ) !== -1 ||
+        filename.indexOf("_13-Efficacy-RWE-Rapid-Effects-PK-Data") !== -1 ||
+        filename.indexOf("_14-Efficacy-RWE-Rapid-Effects-Rhinitis-PK-Data") !==
+          -1
       ) {
-        url = "14-Who-Can-Be-Treated-Refs";
+        url = "11-Efficacy-RWE-Rapid-Effects-Adult-PD-Data-Refs";
       } else if (
-        // how to use instructions series shares one refs page
-        filename.indexOf("_23-How-To-Use-Dosage") !== -1 ||
-        filename.indexOf("_24-How-To-Use-Instructions") !== -1 ||
-        filename.indexOf("_25-How-To-Use-Instructions") !== -1 ||
-        filename.indexOf("_26-How-To-Use-Instructions") !== -1 ||
-        filename.indexOf("_27-How-To-Use-Instructions") !== -1
+        // how to use instructions slides share one refs page
+        filename.indexOf("_26-How-To-Use-Instructions-LRvsRR") !== -1 ||
+        filename.indexOf("_23-How-To-Use-Dosage") !== -1
       ) {
         url = "24-How-To-Use-Instructions-Refs";
       } else {
         url = filename.replace(projectprefix, "") + "-Refs";
       }
-
       break;
     case "study":
       url = "09-Advocate-Study";
@@ -380,6 +384,13 @@ function getFragment() {
     }
   });
 }
+
+// Video play button
+$("body").on("tap", ".playVideoBtn", function () {
+  overlay_content.addClass("video");
+  overlay.addClass("show");
+  overlay.find("video")[0].play();
+});
 
 // Slide navigation
 slide.on("swipeleft swiperight", function (e) {

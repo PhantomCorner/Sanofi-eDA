@@ -13,6 +13,21 @@
   transition-duration: 0.4s;
 }
 
+.no-ref .main-menu > li:nth-child(10) {
+  position: relative;
+}
+.no-ref .main-menu > li:nth-child(10)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 1%;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(155, 149, 150, 0.5);
+  pointer-events: none;
+  z-index: 100;
+}
+
 .request-count i, .main-content .action .btn-send, .main-content .action, .main-content .mat-list .title, .main-content .mat-list > li, .main-content .mat-list {
   display: -webkit-flex;
   display: flex;
@@ -163,12 +178,12 @@ body {
   left: 0;
   width: 100%;
   height: 20%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
   pointer-events: none;
-  z-index: 1;
+  z-index: 9998;
 }
 .slide.submenu-open::before {
   opacity: 1;
@@ -454,11 +469,15 @@ body {
   background-color: rgba(255, 255, 255, 0.5);
 }
 
+.no-ref .main-menu > li:nth-child(10) {
+  pointer-events: none;
+}
+
 .submenu-img {
   position: absolute;
-  bottom: 97%;
-  left: 0;
-  width: 100%;
+  bottom: 96.5%;
+  left: 1.5%;
+  width: 99%;
   height: 100%;
   background-image: url("../img/submenu/open.png");
   background-size: contain;
@@ -476,11 +495,19 @@ body {
   flex-direction: column;
 }
 
+.main-menu > li:nth-child(7) .submenu-img {
+  left: 0%;
+}
+
+.main-menu > li:nth-child(7) .submenu-options {
+  left: 0%;
+}
+
 .submenu-options {
   position: absolute;
-  bottom: 100%;
-  left: 0;
-  width: 100%;
+  bottom: 96%;
+  left: 1.5%;
+  width: 99%;
   height: 100px;
   z-index: 998;
   display: none;
@@ -663,10 +690,20 @@ input {
   background-image: none;
 }
 
+.mode-popup .main-menu > li:nth-child(10) {
+  pointer-events: none;
+}
+.mode-popup .back,
+.mode-popup .back-default,
+.mode-popup .close {
+  z-index: 9999;
+  pointer-events: auto;
+}
+
 .back-default {
   top: 56px;
   right: 56px;
-  z-index: 1;
+  z-index: 9999;
 }
 
 .bk-mode .back {

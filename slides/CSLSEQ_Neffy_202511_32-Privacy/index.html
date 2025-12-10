@@ -54,8 +54,8 @@
 
 		.btn.ref,
 		.btn.study {
-			z-index: -1;
-			top: 84px;
+			display: none;
+			pointer-events: none;
 		}
 
 		.btn-toggle {
@@ -75,7 +75,7 @@
 </head>
 
 <body>
-	<section id="slide" class="slide">
+	<section id="slide" class="slide no-ref">
 		<span class="btn url"><a href="https://privacy.csl.com/"></a></span>
 		<span class="btn bt1 saveEmail"></span>
 		<span class="btn bt2 btn-toggle btn-toggle-default"></span>
@@ -100,6 +100,10 @@
 				// Remove active class if input is empty
 				$(".btn-toggle-default").removeClass("active");
 			}
+		});
+
+		$(".btn-toggle-default").on("tap", function () {
+			$(this).toggleClass("active");
 		});
 
 		// display input
