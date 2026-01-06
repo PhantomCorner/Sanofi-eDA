@@ -23,7 +23,7 @@
   right: 1%;
   width: 100%;
   height: 100%;
-  background-color: rgba(155, 149, 150, 0.5);
+  background-color: rgba(255, 255, 255, 0.75);
   pointer-events: none;
   z-index: 100;
 }
@@ -162,32 +162,17 @@ body {
 }
 
 .slide {
-  width: 1024px;
-  height: 768px;
+  display: flex;
+  flex-direction: column;
+  padding-top: 75%;
+  /*width: 1024px;
+  height: 768px;*/
   margin: 0 auto;
   position: relative;
   overflow: hidden;
   background-image: url("../../img/bg.png");
   background-repeat: no-repeat;
   background-size: 100% auto;
-}
-.slide::before {
-  content: "";
-  position: absolute;
-  bottom: 7.2%;
-  left: 0;
-  width: 100%;
-  height: 20%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-  pointer-events: none;
-  z-index: 9998;
-}
-.slide.submenu-open::before {
-  opacity: 1;
-  visibility: visible;
 }
 .slide > div.main-content {
   margin: 200px 20px 0 48px;
@@ -324,7 +309,7 @@ body {
 }
 
 .overlay {
-  transform: translate3d(0, 800px, 0);
+  transform: translate3d(0, 100%, 0);
   z-index: 55;
 }
 .overlay.show {
@@ -446,9 +431,27 @@ body {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 7.5%;
+  height: 7.25%;
   list-style-type: none;
   z-index: 50;
+}
+.main-menu::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.main-menu.submenu-open::before {
+  opacity: 1;
+  visibility: visible;
 }
 .main-menu > li {
   width: 14%;
@@ -475,7 +478,7 @@ body {
 
 .submenu-img {
   position: absolute;
-  bottom: 96.5%;
+  bottom: 100%;
   left: 1.5%;
   width: 99%;
   height: 100%;
@@ -505,7 +508,7 @@ body {
 
 .submenu-options {
   position: absolute;
-  bottom: 96%;
+  bottom: 100%;
   left: 1.5%;
   width: 99%;
   height: 100px;
