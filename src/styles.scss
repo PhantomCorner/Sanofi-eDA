@@ -1,3 +1,4 @@
+// Color variables
 $color-red: #ec2027;
 $color-red-lite: #efd0d3;
 $color-red-dark: #c9777f;
@@ -6,12 +7,10 @@ $color-gray: #57575a;
 $color-gray-dark: #6f6f6e;
 $color-gray-light: #9b9596;
 
+// Placeholders
 %bg {
   background-size: 100% auto;
   background-repeat: no-repeat;
-}
-
-%font-bold {
 }
 
 %trans {
@@ -24,15 +23,6 @@ $color-gray-light: #9b9596;
   transition-duration: 0.4s;
 }
 
-%debug {
-  // border-left: 1px solid white;
-  // border-right: 1px solid white;
-  // background-color: rgba(magenta, 0.5);
-  // &.disabled {
-  //   background-color: rgba(grey, 0);
-  // }
-}
-
 %disable-ref {
   position: relative;
 
@@ -43,7 +33,7 @@ $color-gray-light: #9b9596;
     right: 1%;
     width: 100%;
     height: 100%;
-    background-color: rgba($color-gray-light, 0.5);
+    background-color: rgba(255, 255, 255, 0.75);
     pointer-events: none;
     z-index: 100;
   }
@@ -55,32 +45,21 @@ $color-gray-light: #9b9596;
 }
 
 %tick {
-  @extend %bg;
-  @extend %trans-prop;
   width: 36px;
   height: 36px;
   border-radius: 50%;
   border: 1px solid transparent;
   background-image: url("../img/icon-tick.svg");
   background-position: center 100px;
-
-  &.selected {
-    &:after {
-      background-position: center -42px;
-      background-color: $color-red;
-      border-color: white;
-    }
-  }
 }
 
 %btn-close {
-  @extend .abs;
   right: 25px;
   top: 95px;
   width: 36px;
   height: 36px;
   padding: 0;
-  border: 1px solid rgba(white, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.85);
   border-radius: 50%;
 
   &:before,
@@ -88,7 +67,6 @@ $color-gray-light: #9b9596;
     content: "";
     width: 68%;
     height: 1px;
-    @extend .abs;
     top: 0;
     bottom: 0;
     left: 0;
@@ -99,27 +77,31 @@ $color-gray-light: #9b9596;
 
   &:after {
     transform: rotate(45deg);
-    background-color: rgba(white, 0.9);
+    background-color: rgba(255, 255, 255, 0.9);
   }
 
   &:before {
     transform: rotate(-45deg);
-    background-color: rgba(white, 0.9);
+    background-color: rgba(255, 255, 255, 0.9);
   }
 }
 
+// Typography
 h2,
 h3,
 h4,
 strong {
-  @extend %font-bold;
+  font-family: "Montserrat-Bold", "Helvetica Neue", "HelveticaNeue", Helvetica,
+    Arial, sans-serif;
 }
 
+// Base position
 .abs {
   position: absolute;
   z-index: 2;
 }
 
+// Reset
 * {
   border: 0;
   margin: 0;
@@ -130,6 +112,7 @@ strong {
   outline: none;
 }
 
+// Form styles
 form {
   * {
     -webkit-user-select: auto;
@@ -140,9 +123,9 @@ form {
     position: relative;
 
     &:after {
-      content: "";
-      @extend .abs;
       @extend %bg;
+      @extend .abs;
+      content: "";
       top: 0;
       bottom: 0;
       right: 15px;
@@ -168,15 +151,14 @@ form {
       background: none;
     }
 
-    .mail {
-      &:after {
-        opacity: 1;
-        transform: scale(1);
-      }
+    .mail:after {
+      opacity: 1;
+      transform: scale(1);
     }
   }
 }
 
+// HTML and Body
 body,
 html {
   height: 100%;
@@ -191,8 +173,8 @@ html {
 
 body {
   ::-webkit-scrollbar-thumb {
-    border-radius: 10px;
     @extend %trans;
+    border-radius: 10px;
     background: $color-red-dark;
   }
 
@@ -211,7 +193,10 @@ body {
   scrollbar-color: $color-red-dark $color-red-lite;
 }
 
+// Slide
 .slide {
+  display: flex;
+  flex-direction: column;
   width: 1024px;
   height: 768px;
   margin: 0 auto;
@@ -221,38 +206,12 @@ body {
   background-repeat: no-repeat;
   background-size: 100% auto;
 
-  // Bottom gradient overlay for submenu
-  &::before {
-    content: "";
-    position: absolute;
-    bottom: 7.2%;
-    left: 0;
-    width: 100%;
-    height: 20%;
-    background: linear-gradient(
-      to top,
-      rgba($color-black, 0.5),
-      rgba($color-black, 0)
-    );
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-    pointer-events: none;
-    z-index: 9998;
-  }
-
-  // Show overlay when submenu is open
-  &.submenu-open::before {
-    opacity: 1;
-    visibility: visible;
-  }
-
   > div {
     &.main-content {
       margin: 200px 20px 0 48px;
       max-height: 500px;
       position: relative;
-      z-index: 2; // Keep content above overlay
+      z-index: 2;
     }
   }
 
@@ -261,6 +220,7 @@ body {
   }
 }
 
+// Main content
 .main-content {
   h2 {
     font-size: 24px;
@@ -273,8 +233,8 @@ body {
   }
 
   .mat-list {
-    list-style: none;
     @extend %flex;
+    list-style: none;
     flex-wrap: wrap;
     height: 380px;
     padding: 10px;
@@ -282,11 +242,10 @@ body {
     overflow-y: auto;
 
     > li {
+      @extend %flex;
       width: 23.5%;
       min-height: 180px;
       margin: 0 1.5% 1.5% 0;
-      @extend %flex;
-      @extend %debug;
       position: relative;
       box-shadow: 0 0 7px rgba($color-black, 0.35);
 
@@ -317,20 +276,19 @@ body {
   }
 
   .action {
-    font-size: 0.9em;
     @extend %flex;
+    font-size: 0.9em;
     align-items: center;
     margin-top: 16px;
 
     .btn-send {
+      @extend %flex;
       min-width: 120px;
       font-size: 0.9em;
-      @extend %flex;
       align-items: center;
       justify-content: center;
       color: white;
       text-align: center;
-      //   background-color: $color-red;
       border-radius: 100px;
       padding: 7px 20px;
       margin-left: auto;
@@ -339,13 +297,22 @@ body {
   }
 }
 
+// Request data attribute
 [data-request] {
   &:after {
-    content: "";
     @extend %tick;
+    @extend %trans-prop;
+    content: "";
+  }
+
+  &.selected:after {
+    background-position: center -42px;
+    background-color: $color-red;
+    border-color: white;
   }
 }
 
+// Request button
 .btn-request {
   &:after {
     @extend .abs;
@@ -355,30 +322,28 @@ body {
     margin: auto 0;
   }
 
-  &.corner {
-    &:after {
-      right: -5px;
-      top: -10px;
-      bottom: auto;
-    }
+  &.corner:after {
+    right: -5px;
+    top: -10px;
+    bottom: auto;
   }
 }
 
+// Request count
 .request-count {
   width: 40px;
   height: 40px;
   right: 20px;
   top: 165px;
-
   display: none;
 
   &:before {
+    @extend %bg;
     content: "";
     display: block;
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    @extend %bg;
     background-image: url("../img/envelope.svg");
     box-shadow: 0 3px 6px rgba($color-black, 0.18),
       0 1px 2px rgba($color-black, 0.3);
@@ -386,13 +351,12 @@ body {
   }
 
   i {
+    @extend %flex;
     @extend .abs;
     right: -2px;
     bottom: 2px;
     width: 18px;
     height: 18px;
-    @extend %font-bold;
-    @extend %flex;
     align-items: center;
     justify-content: center;
     font-size: 12px;
@@ -405,6 +369,7 @@ body {
   }
 }
 
+// Overlay and content
 .overlay,
 .content {
   @extend .abs;
@@ -414,8 +379,8 @@ body {
   height: 100%;
 }
 
+// CSL Logo
 .cslb-logo {
-  @extend %debug;
   @extend .abs;
   width: 140px;
   height: 40px;
@@ -423,10 +388,11 @@ body {
   right: 30px;
 }
 
+// Overlay
 .overlay {
   @extend %trans;
   @extend %bg;
-  transform: translate3d(0, 800px, 0);
+  transform: translate3d(0, 100%, 0);
   z-index: 55;
 
   &.show {
@@ -441,7 +407,6 @@ body {
   [class*="ref-link"] {
     height: 25px;
     left: 100px;
-    @extend %debug;
 
     &.pdfs {
       width: 34px;
@@ -454,7 +419,6 @@ body {
       a {
         display: block;
         height: 35px;
-        @extend %debug;
         margin-bottom: 4px;
       }
     }
@@ -465,7 +429,6 @@ body {
     height: 30px;
     top: 190px;
     left: 100px;
-    @extend %debug;
   }
 
   .txt {
@@ -486,6 +449,7 @@ body {
   }
 }
 
+// Player
 .player {
   max-width: 86%;
   padding-top: 56.25%;
@@ -504,6 +468,7 @@ body {
   }
 }
 
+// Study tabs
 .study-tab {
   width: 140px;
   height: 55px;
@@ -535,12 +500,13 @@ body {
   }
 }
 
+// Sitemap
 .sitemap {
+  @extend .abs;
   display: flex;
   flex-flow: row wrap;
   list-style: none;
   padding: 0;
-  @extend .abs;
   left: 126px;
   width: auto;
   top: 220px;
@@ -549,16 +515,15 @@ body {
   > li {
     width: 120px;
     padding-top: 15.5%;
-    @extend %debug;
   }
 }
 
+// Notes
 .notes {
   width: 60px;
   height: 50px;
   bottom: 115px;
   left: 25px;
-  @extend %debug;
 
   &.s {
     width: 85px;
@@ -568,21 +533,45 @@ body {
   }
 }
 
+// Main menu
 .main-menu {
   @extend .abs;
   display: flex;
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 7.5%;
+  height: 7.25%;
   list-style-type: none;
   z-index: 50;
+
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    width: 100%;
+    height: 200%;
+    background: linear-gradient(
+      to top,
+      rgba($color-black, 0.5),
+      rgba($color-black, 0)
+    );
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &.submenu-open::before {
+    opacity: 1;
+    visibility: visible;
+  }
 
   > li {
     width: 14%;
     height: 100%;
     position: relative;
-    @extend %debug;
 
     &:first-child {
       width: 6.2%;
@@ -603,7 +592,7 @@ body {
   }
 }
 
-// if a page has no ref, apply grey overlay to last li item
+// No ref
 .no-ref {
   .main-menu > li:nth-child(10) {
     @extend %disable-ref;
@@ -611,9 +600,10 @@ body {
   }
 }
 
+// Submenu
 .submenu-img {
   position: absolute;
-  bottom: 96.5%;
+  bottom: 100%;
   left: 1.5%;
   width: 99%;
   height: 100%;
@@ -622,7 +612,6 @@ body {
   background-repeat: no-repeat;
   background-position: bottom center;
   z-index: 999;
-
   transition: transform 0.3s ease;
 
   &.active {
@@ -636,17 +625,19 @@ body {
   }
 }
 
-.main-menu > li:nth-child(7) .submenu-img {
-  left: 0%;
-}
+.main-menu > li:nth-child(7) {
+  .submenu-img {
+    left: 0%;
+  }
 
-.main-menu > li:nth-child(7) .submenu-options {
-  left: 0%;
+  .submenu-options {
+    left: 0%;
+  }
 }
 
 .submenu-options {
   position: absolute;
-  bottom: 96%;
+  bottom: 100%;
   left: 1.5%;
   width: 99%;
   height: 100px;
@@ -691,9 +682,9 @@ body {
   }
 }
 
+// Open sub
 .opensub {
   @extend .abs;
-  @extend %debug;
   left: 70px;
   width: 690px;
   height: 68px;
@@ -721,6 +712,7 @@ body {
   }
 }
 
+// Secondary nav and subslides
 .secondary-nav,
 .subslides {
   @extend .abs;
@@ -734,14 +726,12 @@ body {
   margin: 0;
 
   > li {
-    @extend %debug;
     height: 55px;
     margin: 4px 0;
   }
 }
 
 .subslides {
-  @extend %debug;
   top: 0;
   left: 0;
   width: 100%;
@@ -756,6 +746,7 @@ body {
   }
 }
 
+// Input
 input {
   display: block;
   width: 100%;
@@ -777,13 +768,13 @@ input {
   overflow: hidden;
 }
 
+// Buttons
 .btn-nav,
 .close,
 .back,
 .back-default,
 .btn-ref,
 .bg-toggle {
-  @extend %debug;
   @extend .abs;
   width: 45px;
   height: 45px;
@@ -808,15 +799,16 @@ input {
 }
 
 .back {
+  @extend %bg;
   padding: 5px;
   display: none;
-  @extend %bg;
   background-size: 40px auto;
   background-position: center center;
 }
 
 .bk-close {
   @extend %btn-close;
+  @extend .abs;
   width: 34px;
   height: 34px;
   top: 175px;
@@ -833,10 +825,10 @@ input {
   }
 }
 
+// Button
 .btn {
-  min-width: 11.5%;
   @extend .abs;
-  @extend %debug;
+  min-width: 11.5%;
 
   &.ref {
     right: 1.1%;
@@ -849,7 +841,6 @@ input {
   &.ref,
   &.study-ref,
   &.study {
-    // background-color: rgb(0 255 24 / 50%);
     width: 5.5%;
     height: 7.5%;
     right: 0;
@@ -858,10 +849,12 @@ input {
   }
 }
 
+// Link
 .link {
   height: 20%;
 }
 
+// Popup
 .popup {
   .back,
   &-default {
@@ -874,6 +867,7 @@ input {
   }
 }
 
+// Mode popup
 .mode-popup {
   .main-menu > li:nth-child(10) {
     pointer-events: none;
@@ -887,12 +881,14 @@ input {
   }
 }
 
+// Back default
 .back-default {
   top: 56px;
   right: 56px;
   z-index: 9999;
 }
 
+// Back mode
 .bk-mode {
   .back {
     top: 22px;
@@ -901,6 +897,7 @@ input {
   }
 }
 
+// Sub slides backgrounds
 @for $i from 1 through 7 {
   .sub#{$i} {
     .subslides {

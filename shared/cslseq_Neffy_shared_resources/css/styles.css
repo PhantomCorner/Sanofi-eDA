@@ -1,4 +1,4 @@
-.back, .overlay, .request-count:before, form .mail:after, [data-request]:after {
+.back, .overlay, .request-count:before, form .mail:after {
   background-size: 100% auto;
   background-repeat: no-repeat;
 }
@@ -23,7 +23,7 @@
   right: 1%;
   width: 100%;
   height: 100%;
-  background-color: rgba(155, 149, 150, 0.5);
+  background-color: rgba(255, 255, 255, 0.75);
   pointer-events: none;
   z-index: 100;
 }
@@ -40,11 +40,6 @@
   border: 1px solid transparent;
   background-image: url("../img/icon-tick.svg");
   background-position: center 100px;
-}
-.selected[data-request]:after {
-  background-position: center -42px;
-  background-color: #ec2027;
-  border-color: white;
 }
 
 .bk-close, .overlay .video .close {
@@ -76,14 +71,21 @@
   background-color: rgba(255, 255, 255, 0.9);
 }
 
-.abs, .btn, .btn-nav,
+h2,
+h3,
+h4,
+strong {
+  font-family: "Montserrat-Bold", "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
+}
+
+.abs, .btn, .bk-close, .btn-nav,
 .close,
 .back,
 .back-default,
 .btn-ref,
 .bg-toggle, .secondary-nav,
 .subslides, .opensub, .main-menu, .sitemap, .cslb-logo, .overlay,
-.content, .request-count i, .btn-request:after, form .mail:after, .bk-close, .overlay .video .close, .bk-close:before, .overlay .video .close:before, .bk-close:after, .overlay .video .close:after {
+.content, .request-count i, .btn-request:after, form .mail:after {
   position: absolute;
   z-index: 2;
 }
@@ -162,6 +164,8 @@ body {
 }
 
 .slide {
+  display: flex;
+  flex-direction: column;
   width: 1024px;
   height: 768px;
   margin: 0 auto;
@@ -170,24 +174,6 @@ body {
   background-image: url("../../img/bg.png");
   background-repeat: no-repeat;
   background-size: 100% auto;
-}
-.slide::before {
-  content: "";
-  position: absolute;
-  bottom: 7.2%;
-  left: 0;
-  width: 100%;
-  height: 20%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-  pointer-events: none;
-  z-index: 9998;
-}
-.slide.submenu-open::before {
-  opacity: 1;
-  visibility: visible;
 }
 .slide > div.main-content {
   margin: 200px 20px 0 48px;
@@ -262,6 +248,11 @@ body {
 [data-request]:after {
   content: "";
 }
+[data-request].selected:after {
+  background-position: center -42px;
+  background-color: #ec2027;
+  border-color: white;
+}
 
 .btn-request:after {
   right: -18px;
@@ -324,7 +315,7 @@ body {
 }
 
 .overlay {
-  transform: translate3d(0, 800px, 0);
+  transform: translate3d(0, 100%, 0);
   z-index: 55;
 }
 .overlay.show {
@@ -446,9 +437,27 @@ body {
   left: 0;
   bottom: 0;
   width: 100%;
-  height: 7.5%;
+  height: 7.25%;
   list-style-type: none;
   z-index: 50;
+}
+.main-menu::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.main-menu.submenu-open::before {
+  opacity: 1;
+  visibility: visible;
 }
 .main-menu > li {
   width: 14%;
@@ -475,7 +484,7 @@ body {
 
 .submenu-img {
   position: absolute;
-  bottom: 96.5%;
+  bottom: 100%;
   left: 1.5%;
   width: 99%;
   height: 100%;
@@ -498,14 +507,13 @@ body {
 .main-menu > li:nth-child(7) .submenu-img {
   left: 0%;
 }
-
 .main-menu > li:nth-child(7) .submenu-options {
   left: 0%;
 }
 
 .submenu-options {
   position: absolute;
-  bottom: 96%;
+  bottom: 100%;
   left: 1.5%;
   width: 99%;
   height: 100px;

@@ -162,9 +162,9 @@ function handleNavigation() {
 
     // Check if any submenu is active and toggle slide background
     if ($(".submenu-img.active").length > 0) {
-      $(".slide").addClass("submenu-open");
+      $(".main-menu").addClass("submenu-open");
     } else {
-      $(".slide").removeClass("submenu-open");
+      $(".main-menu").removeClass("submenu-open");
     }
   });
 
