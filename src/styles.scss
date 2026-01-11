@@ -1,3 +1,4 @@
+// Color variables
 $color-red: #ec2027;
 $color-red-lite: #efd0d3;
 $color-red-dark: #c9777f;
@@ -6,12 +7,10 @@ $color-gray: #57575a;
 $color-gray-dark: #6f6f6e;
 $color-gray-light: #9b9596;
 
+// Placeholders
 %bg {
 	background-size: 100% auto;
 	background-repeat: no-repeat;
-}
-
-%font-bold {
 }
 
 %trans {
@@ -107,6 +106,7 @@ $color-gray-light: #9b9596;
 	}
 }
 
+// Typography
 h2,
 h3,
 h4,
@@ -114,11 +114,13 @@ strong {
 	@extend %font-bold;
 }
 
+// Base position
 .abs {
 	position: absolute;
 	z-index: 2;
 }
 
+// Reset
 * {
 	border: 0;
 	margin: 0;
@@ -129,6 +131,7 @@ strong {
 	outline: none;
 }
 
+// Form styles
 form {
 	* {
 		-webkit-user-select: auto;
@@ -176,6 +179,7 @@ form {
 	}
 }
 
+// HTML and Body
 body,
 html {
 	height: 100%;
@@ -210,6 +214,7 @@ body {
 	scrollbar-color: $color-red-dark $color-red-lite;
 }
 
+// Slide
 .slide {
 	display: flex;
 	flex-direction: column;
@@ -236,6 +241,7 @@ body {
 	}
 }
 
+// Main content
 .main-content {
 	h2 {
 		font-size: 24px;
@@ -311,6 +317,7 @@ body {
 	}
 }
 
+// Request data attribute
 [data-request] {
 	&:after {
 		content: "";
@@ -318,6 +325,7 @@ body {
 	}
 }
 
+// Request button
 .btn-request {
 	&:after {
 		@extend .abs;
@@ -336,6 +344,7 @@ body {
 	}
 }
 
+// Request count
 .request-count {
 	width: 40px;
 	height: 40px;
@@ -377,6 +386,7 @@ body {
 	}
 }
 
+// Overlay and content
 .overlay,
 .content {
 	@extend .abs;
@@ -386,6 +396,7 @@ body {
 	height: 100%;
 }
 
+// CSL Logo
 .cslb-logo {
 	@extend %debug;
 	@extend .abs;
@@ -395,6 +406,7 @@ body {
 	right: 30px;
 }
 
+// Overlay
 .overlay {
 	@extend %trans;
 	@extend %bg;
@@ -458,6 +470,7 @@ body {
 	}
 }
 
+// Player
 .player {
 	max-width: 86%;
 	padding-top: 56.25%;
@@ -476,6 +489,7 @@ body {
 	}
 }
 
+// Study tabs
 .study-tab {
 	width: 140px;
 	height: 55px;
@@ -507,6 +521,7 @@ body {
 	}
 }
 
+// Sitemap
 .sitemap {
 	display: flex;
 	flex-flow: row wrap;
@@ -525,6 +540,7 @@ body {
 	}
 }
 
+// Notes
 .notes {
 	width: 60px;
 	height: 50px;
@@ -540,6 +556,7 @@ body {
 	}
 }
 
+// Main menu
 .main-menu {
 	@extend .abs;
 	display: flex;
@@ -599,7 +616,7 @@ body {
 	}
 }
 
-// if a page has no ref, apply grey overlay to last li item
+// No ref
 .no-ref {
 	.main-menu > li:nth-child(10) {
 		@extend %disable-ref;
@@ -607,6 +624,7 @@ body {
 	}
 }
 
+// Submenu
 .submenu-img {
 	position: absolute;
 	bottom: 100%;
@@ -687,6 +705,7 @@ body {
 	}
 }
 
+// Open sub
 .opensub {
 	@extend .abs;
 	@extend %debug;
@@ -717,6 +736,7 @@ body {
 	}
 }
 
+// Secondary nav and subslides
 .secondary-nav,
 .subslides {
 	@extend .abs;
@@ -752,6 +772,7 @@ body {
 	}
 }
 
+// Input
 input {
 	display: block;
 	width: 100%;
@@ -773,6 +794,7 @@ input {
 	overflow: hidden;
 }
 
+// Buttons
 .btn-nav,
 .close,
 .back,
@@ -829,6 +851,7 @@ input {
 	}
 }
 
+// Button
 .btn {
 	min-width: 11.5%;
 	@extend .abs;
@@ -854,10 +877,12 @@ input {
 	}
 }
 
+// Link
 .link {
 	height: 20%;
 }
 
+// Popup
 .popup {
 	.back,
 	&-default {
@@ -870,6 +895,7 @@ input {
 	}
 }
 
+// Mode popup
 .mode-popup {
 	.main-menu > li:nth-child(10) {
 		pointer-events: none;
@@ -883,12 +909,14 @@ input {
 	}
 }
 
+// Back default
 .back-default {
 	top: 56px;
 	right: 56px;
 	z-index: 9999;
 }
 
+// Back mode
 .bk-mode {
 	.back {
 		top: 22px;
@@ -897,6 +925,7 @@ input {
 	}
 }
 
+// Sub slides backgrounds
 @for $i from 1 through 7 {
 	.sub#{$i} {
 		.subslides {
