@@ -50,13 +50,18 @@
 				height: 100%;
 				object-fit: contain;
 			}
-
+			#deviceVideo::-webkit-media-controls-panel {
+				display: none !important;
+			}
+			#deviceVideo {
+				pointer-events: none;
+			}
 			.bg-container {
 				position: absolute;
-				top: 2.05%;
-				left: 7.4%;
-				width: 90%;
-				height: 90%;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
 				z-index: 20;
 				background-image: url("./img/empty-bg.png");
 				background-size: contain;
@@ -144,7 +149,7 @@
 			<div class="bg-container"></div>
 
 			<div class="video-container">
-				<video id="deviceVideo" autoplay muted playsinline>
+				<video id="deviceVideo" playsinline autoplay muted>
 					<source
 						src="./video/CSNE36416W_device spray animation_4.mp4"
 						type="video/mp4" />

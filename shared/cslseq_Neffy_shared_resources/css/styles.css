@@ -164,9 +164,8 @@ body {
 .slide {
   display: flex;
   flex-direction: column;
-  padding-top: 75%;
-  /*width: 1024px;
-  height: 768px;*/
+  width: 1024px;
+  height: 768px;
   margin: 0 auto;
   position: relative;
   overflow: hidden;
