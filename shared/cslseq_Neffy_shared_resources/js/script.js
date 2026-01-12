@@ -100,6 +100,30 @@ function handleNavigation() {
 		navBtns = $(".btn-nav");
 	// remove prev button on home slide
 	navigation.indexOf(filename) === 0 ? navBtns.remove() : null;
+	// handle parent menu items
+	$.each(slide.find(".main-menu .parent"), function (k, item) {
+		const $this = $(this);
+		const currentSlide = topLevelNavigation[$this.index()];
+		const dataSlide = currentSlide.replace(projectprefix, "");
+		$("<span />", {
+			"data-slide": dataSlide,
+			class: "menu-item",
+		}).prependTo($this);
+		// set current slide attr
+		/*if (currentSlide === filename) {
+			slide.attr("data-current-slide", dataSlide);
+			 console.log(
+				$(
+					".main-menu .parent > .menu-item[data-slide='" +
+						dataSlide +
+						"']"
+				),
+				currentSlide
+			);
+		}*/
+
+		//
+	});
 	controls.on("tap", function () {
 		var $this = $(this),
 			$classes = "content";
@@ -126,18 +150,19 @@ function handleNavigation() {
 	mainMenuItems.on("tap", function (e) {
 		const $this = $(this);
 		cleanNavHistory(true);
-		if (!overlay.hasClass("show") && !$this.hasClass("disabled")) {
+		if (
+			!overlay.hasClass("show") &&
+			!$this.hasClass("disabled") &&
+			!$this.hasClass("parent")
+		) {
 			var itemidx = mainMenuItems.index($this);
-
 			// // Disable menu items for neffy, efficacy, how to use
 			// if (itemidx === 2 || itemidx === 3 || itemidx === 6) {
 			//   return false; // Prevent navigation
 			// }
-
 			itemidx > topLevelNavigation.length
 				? (itemidx -= topLevelNavigation.length)
 				: null;
-
 			if (
 				topLevelNavigation[itemidx] != null &&
 				topLevelNavigation[itemidx] !== filename
@@ -156,18 +181,19 @@ function handleNavigation() {
 		console.log(index);
 		HealthyController.navigate(navigation[index], null);
 	});
-
 	// open sub menu
-	$(".submenu-img").on("tap", function (e) {
-		e.stopPropagation();
-		$(this).toggleClass("active");
-
-		// Check if any submenu is active and toggle slide background
-		if ($(".submenu-img.active").length > 0) {
-			$(".main-menu").addClass("submenu-open");
+	slide.on("tap", ".main-menu .toggle", function (e) {
+		e.stopImmediatePropagation();
+		const $this = $(this);
+		const parent = $this.parents("ul");
+		$this.parents(".submenu-wrapper").toggleClass("active");
+		// console.log(parent);
+		if (parent.find(".active").length > 0) {
+			parent.addClass("submenu-open");
 		} else {
-			$(".main-menu").removeClass("submenu-open");
+			parent.removeClass("submenu-open");
 		}
+		$this.next().slideToggle(300);
 	});
 
 	// sub menu options navigation to data slide
