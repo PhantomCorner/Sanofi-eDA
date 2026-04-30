@@ -56,6 +56,7 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_12-Efficacy-RWE-Rapid-Effects-Paediatric-PD-Data",
     "CSLSEQ_Neffy_202511_13-Efficacy-RWE-Rapid-Effects-PK-Data",
     "CSLSEQ_Neffy_202511_14-Efficacy-RWE-Rapid-Effects-Rhinitis-PK-Data",
+    "CSLSEQ_Neffy_202511_15-Efficacy-Oral-Food-Challenge",
     "CSLSEQ_Neffy_202511_15-Efficacy-Oral-Food-Challenge-Refs",
     "CSLSEQ_Neffy_202511_16-Efficacy-Oral-Food-Challenge-Symptoms-Grading",
     "CSLSEQ_Neffy_202511_16-Efficacy-RWE-Absorbed-Regardless-Symptoms-Grading",
@@ -70,6 +71,7 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_29-Summary-Refs",
     "CSLSEQ_Neffy_202511_33-PI-Privacy-Policy",
     "CSLSEQ_Neffy_202511_34-PI-School-Requirements",
+    "CSLSEQ_Neffy_202511_35-PI-ASCIA-Action-Plan",
   ],
   navigationOverrides = {},
   materials = [];

@@ -14,11 +14,38 @@
 			display: none;
 			pointer-events: none;
 		}
+
+		#pdf-viewer {
+			width: 78%;
+			height: 70%;
+			position: absolute;
+			top: 13%;
+			left: 13%;
+			overflow: hidden;
+		}
+
+		#pdf-viewer .pdf-scroll {
+			position: absolute;
+			top: 2%;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			overflow-y: scroll;
+			overflow-x: hidden;
+			text-align: center;
+			scrollbar-width: auto;
+			scrollbar-color: #bfbfbf transparent;
+		}
 	</style>
 </head>
 
 <body>
 	<section id="slide" class="slide no-ref">
+		<div id="pdf-viewer">
+			<div class="pdf-scroll">
+				<img src="./img/ASCIA_Action_Plan_Anaphylaxis_neffy_2026_PRINT.png">
+			</div>
+		</div>
 		<div class="overlay">
 			<div class="content"><span class="close"></span></div>
 		</div>
