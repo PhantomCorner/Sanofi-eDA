@@ -20,7 +20,7 @@ var popup = $(".popup"),
   mailRegex = /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/;
 
 var topLevelNavigation = [
-    "CSLSEQ_Neffy_202511_01-Home",
+    "CSLSEQ_Neffy_202511_01-Landing-Page",
     "CSLSEQ_Neffy_202511_05-Unmet-Need",
     "CSLSEQ_Neffy_202511_07-Neffy-Reliable-Device",
     "CSLSEQ_Neffy_202511_10-Efficacy-RWE",
@@ -31,7 +31,7 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_31-PI",
   ],
   navigation = [
-    "CSLSEQ_Neffy_202511_01-Home",
+    "CSLSEQ_Neffy_202511_01-Landing-Page",
     "CSLSEQ_Neffy_202511_05-Unmet-Need",
     "CSLSEQ_Neffy_202511_07-Neffy-Reliable-Device",
     "CSLSEQ_Neffy_202511_08-Neffy-Intravail-Tech",
@@ -45,7 +45,7 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_31-PI",
   ],
   popups = [
-    "CSLSEQ_Neffy_202511_01-Home-Refs",
+    "CSLSEQ_Neffy_202511_01-Landing-Page-Refs",
     "CSLSEQ_Neffy_202511_05-Unmet-Need-Refs",
     "CSLSEQ_Neffy_202511_07-Neffy-Reliable-Device-Refs",
     "CSLSEQ_Neffy_202511_08-Neffy-Intravail-Tech-Refs",
@@ -66,8 +66,10 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_24-How-To-Use-Instructions-Refs",
     "CSLSEQ_Neffy_202511_26-How-To-Use-Instructions-LRvsRR",
     "CSLSEQ_Neffy_202511_27-How-To-Use-Instructions-Video",
+    "CSLSEQ_Neffy_202511_28-How-To-Use-Instructions-Click-And-Spray-Video",
     "CSLSEQ_Neffy_202511_29-Summary-Refs",
-    "CSLSEQ_Neffy_202511_32-Privacy",
+    "CSLSEQ_Neffy_202511_33-PI-Privacy-Policy",
+    "CSLSEQ_Neffy_202511_34-PI-School-Requirements",
   ],
   navigationOverrides = {},
   materials = [];
@@ -209,10 +211,7 @@ function handleNavigation() {
     slide.addClass("mode-popup");
   }
   // disable ref
-  if (
-    filename.indexOf("_19-Sitemap") !== -1 ||
-    filename.indexOf("_20-PI") !== -1
-  ) {
+  if (filename.indexOf("_31-PI") !== -1) {
     slide.find(".ref").addClass("disabled");
   }
 }
