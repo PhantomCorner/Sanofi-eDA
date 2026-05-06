@@ -1,61 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta
+      id="viewport"
+      name="viewport"
+      content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>CSL Seqirus | Neffy</title>
+    <link rel="stylesheet" type="text/css" href="./shared/css/styles.css" />
+    <style>
+      .btn.ref,
+      .btn.study {
+        display: none;
+        pointer-events: none;
+      }
 
-<head>
-	<meta charset="utf-8" />
-	<meta name="apple-mobile-web-app-capable" content="yes" />
-	<meta name="apple-mobile-web-app-status-bar-style" content="black" />
-	<meta id="viewport" name="viewport" content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-	<title>CSL Seqirus | Neffy</title>
-	<link rel="stylesheet" type="text/css" href="./shared/css/styles.css" />
-	<style>
-		.btn.ref,
-		.btn.study {
-			display: none;
-			pointer-events: none;
-		}
+      #pdf-viewer {
+        width: 72%;
+        height: 74%;
+        position: absolute;
+        top: 11%;
+        left: 16%;
+        box-sizing: border-box;
+        overflow-y: scroll;
+        overflow-x: hidden;
+        scrollbar-gutter: stable;
+        scrollbar-color: #bfbfbf transparent;
+        text-align: center;
+      }
 
-		#pdf-viewer {
-			width: 78%;
-			height: 70%;
-			position: absolute;
-			top: 13%;
-			left: 13%;
-			overflow: hidden;
-		}
+      #pdf-viewer::-webkit-scrollbar {
+        width: 12px;
+      }
 
-		#pdf-viewer .pdf-scroll {
-			position: absolute;
-			top: 2%;
-			left: 0;
-			right: 0;
-			bottom: 0;
-			overflow-y: scroll;
-			overflow-x: hidden;
-			text-align: center;
-			scrollbar-width: auto;
-			scrollbar-color: #bfbfbf transparent;
-		}
-	</style>
-</head>
+      #pdf-viewer::-webkit-scrollbar-thumb {
+        background-color: #bfbfbf;
+        border-radius: 10px;
+      }
 
-<body>
-	<section id="slide" class="slide no-ref">
-		<div id="pdf-viewer">
-			<div class="pdf-scroll">
-				<img src="./img/ASCIA_Action_Plan_Anaphylaxis_neffy_2026_PRINT.png">
-			</div>
-		</div>
-		<div class="overlay">
-			<div class="content"><span class="close"></span></div>
-		</div>
-	</section>
-	<div id="fragment"></div>
-	<script type="text/javascript" src="./shared/js/jquery.min.js"></script>
-	<script type="text/javascript" src="./shared/js/touchy.js"></script>
-	<script type="text/javascript" src="./shared/js/script.js"></script>
-	<script type="text/javascript" src="./shared/js/veeva-library.js"></script>
+      #pdf-viewer::-webkit-scrollbar-track {
+        background: #fff;
+      }
 
-</body>
+      #pdf-viewer img {
+        display: block;
+        width: 90%;
 
+        height: auto;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+
+  <body>
+    <section id="slide" class="slide no-ref">
+      <div id="pdf-viewer">
+        <img src="./img/PDF.png" />
+      </div>
+      <div class="overlay">
+        <div class="content"><span class="close"></span></div>
+      </div>
+    </section>
+    <div id="fragment"></div>
+    <script type="text/javascript" src="./shared/js/jquery.min.js"></script>
+    <script type="text/javascript" src="./shared/js/touchy.js"></script>
+    <script type="text/javascript" src="./shared/js/script.js"></script>
+    <script type="text/javascript" src="./shared/js/veeva-library.js"></script>
+  </body>
 </html>
