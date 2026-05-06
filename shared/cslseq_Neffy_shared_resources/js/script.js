@@ -58,6 +58,7 @@ var topLevelNavigation = [
     "CSLSEQ_Neffy_202511_14-Efficacy-RWE-Rapid-Effects-Rhinitis-PK-Data",
     "CSLSEQ_Neffy_202511_15-Efficacy-Oral-Food-Challenge-Refs",
     "CSLSEQ_Neffy_202511_16-Efficacy-Oral-Food-Challenge-Symptoms-Grading",
+        "CSLSEQ_Neffy_202511_16-Efficacy-Oral-Food-Challenge-Symptoms-Grading-Refs",
     "CSLSEQ_Neffy_202511_16-Efficacy-RWE-Absorbed-Regardless-Symptoms-Grading",
     "CSLSEQ_Neffy_202511_18-Safety-Refs",
     "CSLSEQ_Neffy_202511_20-Convenience-Pocket-Sized",
