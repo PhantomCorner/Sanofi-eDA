@@ -319,8 +319,7 @@ slide.on("tap", "[data-slide]", function () {
         url = "11-Efficacy-RWE-Rapid-Effects-Adult-PD-Data-Refs";
       } else if (
         // how to use instructions slides share one refs page
-        filename.indexOf("_26-How-To-Use-Instructions-LRvsRR") !== -1 ||
-        filename.indexOf("_23-How-To-Use-Dosage") !== -1
+        filename.indexOf("_26-How-To-Use-Instructions-LRvsRR") !== -1
       ) {
         url = "24-How-To-Use-Instructions-Refs";
       } else {
