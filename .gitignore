@@ -29,4 +29,5 @@ Thumbs.db
 .env.*.local
 
 
-*.mp4
+# *.mp4
+# shared/cslseq_Neffy_shared_resources/js/veeva-library.js
