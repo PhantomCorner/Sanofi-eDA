@@ -234,9 +234,9 @@ body {
 .slide {
 	display: flex;
 	flex-direction: column;
-	// padding-top: 75%;
-	width: 1024px;
-	height: 768px;
+	padding-top: 75%;
+	//width: 1024px;
+	//height: 768px;
 	margin: 0 auto;
 	position: relative;
 	overflow: hidden;
@@ -716,7 +716,6 @@ body {
 	.main-menu {
 		.submenu-wrapper {
 			.toggle {
-				//  padding-top: 18%;
 				&:before,
 				&:after {
 					width: 16px;
