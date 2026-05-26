@@ -17,7 +17,6 @@
 				background-position: center bottom;
 				background-size: 100% auto;
 			}
-
 			.btn {
 				width: 200px;
 				height: 50px;
@@ -34,103 +33,81 @@
 				z-index: 999;
 				bottom: 0;
 			}
-
-			.video-container {
+			#video-player {
 				position: absolute;
 				top: 0;
 				left: 0;
 				width: 100%;
 				height: 100%;
-				z-index: 10;
-				display: flex;
-				justify-content: center;
-				align-items: center;
+				object-fit: fill;
+				z-index: 1;
 			}
-
-			.video-container video {
+			.labels {
+				position: absolute;
+				top: 24.6%;
+				right: 8.05%;
+				width: 32.9%;
+				height: 28%;
+				z-index: 5;
+			}
+			.labels > span {
+				position: absolute;
+				left: 0;
+				top: 0;
 				width: 100%;
-				height: 100%;
-				object-fit: contain;
+				height: 32%;
+				background-position: center top;
+				background-repeat: no-repeat;
+				background-size: 100% 100%;
+				opacity: 0;
+				z-index: 3;
 			}
-
+			.labels i {
+				content: "";
+				position: absolute;
+				width: 80%;
+				height: 33%;
+				right: 0;
+				left: 0;
+				bottom: 0.5%;
+				margin: 0 auto;
+				background-color: #5ebccf;
+			}
+			.labels .label-1 {
+				top: 8%;
+				background-image: url("./img/label-1.png");
+			}
+			.labels .label-2 {
+				top: 38%;
+				background-image: url("./img/label-2.png");
+			}
+			.labels .label-3 {
+				top: 67%;
+				background-image: url("./img/label-3.png");
+			}
 			.bg-container {
 				position: absolute;
 				top: 0%;
 				left: 0%;
 				width: 100%;
 				height: 100%;
-				z-index: 20;
-				background-image: url("./img/bg.png");
-				background-size: contain;
+				z-index: 10;
+				background-image: url("./img/overlay.png");
+				background-size: 100% 100%;
 				background-position: center;
 				background-repeat: no-repeat;
 			}
-
-			.image-container-1 {
-				position: absolute;
-				top: 14%;
-				left: 60%;
-				width: 31%;
-				height: 30%;
-				z-index: 30;
-				opacity: 0;
+			.active {
+				animation: showImage 0.55s ease-in-out forwards;
 			}
-
-			.image-1 {
-				width: 100%;
-				height: 100%;
-				background-image: url("./img/step1.png");
-				background-size: contain;
-				background-position: center;
-				background-repeat: no-repeat;
-			}
-
-			.image-container-2 {
-				position: absolute;
-				top: 22%;
-				left: 60%;
-				width: 31%;
-				height: 30%;
-				z-index: 50;
-				opacity: 0;
-			}
-
-			.image-2 {
-				width: 100%;
-				height: 100%;
-				background-image: url("./img/step2.png");
-				background-size: contain;
-				background-position: center;
-				background-repeat: no-repeat;
-			}
-
-			.image-container-3 {
-				position: absolute;
-				top: 32%;
-				left: 60%;
-				width: 31%;
-				height: 30%;
-				z-index: 50;
-				opacity: 0;
-			}
-
-			.image-3 {
-				width: 100%;
-				height: 100%;
-				background-image: url("./img/step3.png");
-				background-size: contain;
-				background-position: center;
-				background-repeat: no-repeat;
-			}
-
-			#slide .show-image {
-				animation: showImage 0.5s ease-in-out forwards;
+			.active > i {
+				animation: hideMask 0.3s ease-in-out 0.45s forwards;
 			}
 
 			@keyframes showImage {
 				0% {
 					opacity: 0;
-					transform: scale(0.8);
+					transform: scale(0.6);
 				}
 
 				100% {
@@ -138,32 +115,34 @@
 					transform: scale(1);
 				}
 			}
+			@keyframes hideMask {
+				0% {
+					height: 32%;
+				}
+				100% {
+					height: 0;
+				}
+			}
 		</style>
 	</head>
 
 	<body>
 		<section id="slide" class="slide">
+			<video id="video-player" autoplay muted playsinline width="100%">
+				<source
+					src="./video/device-spray-animation.mp4"
+					type="video/mp4" />
+			</video>
+			<div class="labels">
+				<span class="label-1"><i></i></span>
+				<span class="label-2">
+					<i></i>
+				</span>
+				<span class="label-3">
+					<i></i>
+				</span>
+			</div>
 			<div class="bg-container"></div>
-
-			<div class="video-container">
-				<video id="deviceVideo" playsinline autoplay muted>
-					<source
-						src="./video/CSNE36416W_device spray animation_5.mp4"
-						type="video/mp4" />
-				</video>
-			</div>
-
-			<div class="image-container-1">
-				<div class="image-1"></div>
-			</div>
-
-			<div class="image-container-2">
-				<div class="image-2"></div>
-			</div>
-
-			<div class="image-container-3">
-				<div class="image-3"></div>
-			</div>
 
 			<div class="overlay">
 				<div class="content"><span class="close"></span></div>
@@ -179,42 +158,31 @@
 		<script>
 			// display img in sequence
 			$(document).ready(function () {
-				const video = document.getElementById("deviceVideo");
-				const videoContainer = $(".video-container");
-				const image1 = $(".image-container-1");
-				const image2 = $(".image-container-2");
-				const image3 = $(".image-container-3");
-
-				let image1Shown = false;
-				let image2Shown = false;
-				let image3Shown = false;
+				const video = document.getElementById("video-player");
+				const labels = $(".labels");
 
 				video.addEventListener("loadedmetadata", function () {
 					const duration = video.duration;
-
 					video.addEventListener("timeupdate", function () {
 						const currentTime = video.currentTime;
-						const progress = currentTime / duration;
-						// console.log(progress);
-						if (progress >= 0.4 && !image1Shown) {
-							image1.addClass("show-image");
-							image1Shown = true;
-						}
-
-						if (progress >= 0.55 && !image2Shown) {
-							image2.addClass("show-image");
-							image2Shown = true;
-						}
-
-						if (progress >= 0.7 && !image3Shown) {
-							image3.addClass("show-image");
-							image3Shown = true;
+						switch (true) {
+							case currentTime > 2.2 && currentTime < 2.8:
+								labels
+									.find("span:first-child")
+									.addClass("active");
+								break;
+							case currentTime > 2.8 && currentTime < 3.4:
+								labels
+									.find("span:nth-child(2)")
+									.addClass("active");
+								break;
+							case currentTime > 3.5:
+								labels
+									.find("span:last-child")
+									.addClass("active");
+								break;
 						}
 					});
-
-					// video.addEventListener('error', function (e) {
-					// 	console.error('error:', e);
-					// });
 				});
 			});
 		</script>
