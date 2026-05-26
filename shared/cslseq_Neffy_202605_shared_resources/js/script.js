@@ -34,15 +34,12 @@ var topLevelNavigation = [
 		"CSLSEQ_Neffy_202605_01-Landing-Page",
 		"CSLSEQ_Neffy_202605_05-Unmet-Need",
 		"CSLSEQ_Neffy_202605_07-Neffy-Reliable-Device",
-		"CSLSEQ_Neffy_202605_08-Neffy-Intravail-Tech", // <=
 		"CSLSEQ_Neffy_202605_10-Efficacy-RWE",
-		"CSLSEQ_Neffy_202605_15-Efficacy-Oral-Food-Challenge", // <=
 		"CSLSEQ_Neffy_202605_18-Safety",
 		"CSLSEQ_Neffy_202605_20-Convenience",
 		"CSLSEQ_Neffy_202605_23-How-To-Use-Dosage",
 		"CSLSEQ_Neffy_202605_24-How-To-Use-Instructions",
 		"CSLSEQ_Neffy_202605_29-Summary",
-		"CSLSEQ_Neffy_202605_31-PI",
 	],
 	popups = [
 		"CSLSEQ_Neffy_202605_01-Landing-Page-Refs",
