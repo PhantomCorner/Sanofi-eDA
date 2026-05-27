@@ -1,198 +1,200 @@
 <!doctype html>
 <html>
-	<head>
-		<meta charset="utf-8" />
-		<meta name="apple-mobile-web-app-capable" content="yes" />
-		<meta name="apple-mobile-web-app-status-bar-style" content="black" />
-		<meta
-			id="viewport"
-			name="viewport"
-			content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-		<title>CSL Seqirus | Neffy</title>
-		<link rel="stylesheet" type="text/css" href="./shared/css/styles.css" />
-		<style>
-			.step-box {
-				position: absolute;
-				top: 24%;
-				width: 20%;
-				height: 43%;
-				background-size: cover;
-				background-position: top center;
-				background-repeat: no-repeat;
-			}
-			.steps {
-				list-style: none;
-				display: flex;
-				justify-content: space-between;
-				position: absolute;
-				top: 25%;
-				left: 28%;
-				width: 64%;
-				height: 58%;
-				padding: 0;
-				margin: 0;
-			}
-			.steps li {
-				width: 31%;
-				height: 100%;
-				position: relative;
-				border-radius: 18px;
-			}
-			.steps li span {
-				position: absolute;
-				top: 0;
-				left: 0;
-				width: 100%;
-				height: 67%;
-				border-radius: 18px;
-				background-image: url("./img/usage-1.png");
-				background-repeat: no-repeat;
-				background-position: center top;
-				transition: all 0.4s ease;
-				background-size: 100% auto;
-			}
-			.steps li:nth-child(2) span {
-				background-image: url("./img/usage-2.png");
-			}
-			.steps li:last-child span {
-				background-image: url("./img/usage-3.png");
-			}
-			.steps li span:after {
-				content: "";
-				position: absolute;
-				left: 0;
-				width: 96%;
-				height: 12%;
-				bottom: 0.025%;
-				border-radius: 0 0 18px 18px;
-				background-color: white;
-				margin: 0 auto;
-			}
-			.steps li span i {
-				position: absolute;
-				width: 15%;
-				padding-top: 15%;
-				right: 0;
-				left: 0;
-				bottom: -2.55%;
-				background: url("./img/btn-toggle.png") center top no-repeat;
-				background-size: 100% auto;
-				margin: auto;
-				z-index: 5;
-			}
-			.steps li span i:before,
-			.steps li span i:after {
-				content: "";
-				position: absolute;
-				right: 0;
-				left: 0;
-				top: 0;
-				bottom: 0;
-				width: 2px;
-				height: 32%;
-				background-color: white;
-				margin: auto;
-			}
-			.steps li span i:before {
-				transform: rotate(90deg);
-			}
-			.steps li.active span {
-				height: 98%;
-			}
-			.steps li.active span:after,
-			.steps li.active span i:after {
-				display: none;
-			}
-			.steps .how-neffy-sprays {
-				width: 100%;
-				height: 12%;
-				right: 0;
-				bottom: 6%;
-				z-index: 10;
-				display: none;
-			}
-			.steps .active .how-neffy-sprays {
-				display: block;
-			}
-			.step-btn {
-				position: absolute;
-				bottom: 0;
-				left: 40%;
-				width: 40px;
-				height: 40px;
-				z-index: 999;
-			}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta
+      id="viewport"
+      name="viewport"
+      content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>CSL Seqirus | Neffy</title>
+    <link rel="stylesheet" type="text/css" href="./shared/css/styles.css" />
+    <style>
+      .step-box {
+        position: absolute;
+        top: 24%;
+        width: 20%;
+        height: 43%;
+        background-size: cover;
+        background-position: top center;
+        background-repeat: no-repeat;
+      }
+      .steps {
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        position: absolute;
+        top: 22%;
+        left: 28%;
+        width: 64%;
+        height: 58%;
+        padding: 0;
+        margin: 0;
+      }
+      .steps li {
+        width: 31%;
+        height: 100%;
+        position: relative;
+        border-radius: 18px;
+      }
+      .steps li span {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 67%;
+        border-radius: 18px;
+        background-image: url("./img/usage-1.png");
+        background-repeat: no-repeat;
+        background-position: center top;
+        transition: all 0.4s ease;
+        background-size: 100% auto;
+      }
+      .steps li:nth-child(2) span {
+        background-image: url("./img/usage-2.png");
+      }
+      .steps li:last-child span {
+        background-image: url("./img/usage-3.png");
+      }
+      .steps li span:after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 96%;
+        height: 12%;
+        bottom: 0.025%;
+        border-radius: 0 0 18px 18px;
+        background-color: white;
+        margin: 0 auto;
+      }
+      .steps li span i {
+        position: absolute;
+        width: 15%;
+        padding-top: 15%;
+        right: 0;
+        left: 0;
+        bottom: -2.55%;
+        background: url("./img/btn-toggle.png") center top no-repeat;
+        background-size: 100% auto;
+        margin: auto;
+        z-index: 5;
+      }
+      .steps li span i:before,
+      .steps li span i:after {
+        content: "";
+        position: absolute;
+        right: 0;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        height: 32%;
+        background-color: white;
+        margin: auto;
+      }
+      .steps li span i:before {
+        transform: rotate(90deg);
+      }
+      .steps li.active span {
+        height: 98%;
+      }
+      .steps li.active span:after,
+      .steps li.active span i:after {
+        display: none;
+      }
+      .steps .how-neffy-sprays {
+        width: 100%;
+        height: 12%;
+        right: 0;
+        bottom: 6%;
+        z-index: 10;
+        display: none;
+      }
+      .steps .active .how-neffy-sprays {
+        display: block;
+      }
+      .step-btn {
+        position: absolute;
+        bottom: 0;
+        left: 40%;
+        width: 40px;
+        height: 40px;
+        z-index: 999;
+      }
 
-			.btn {
-				width: 40px;
-				height: 55px;
-				right: 22%;
-				bottom: 32%;
-				min-width: 0 !important;
-			}
+      .btn {
+        width: 40px;
+        height: 55px;
+        right: 22%;
+        bottom: 32%;
+        min-width: 0 !important;
+      }
 
-			.LRvsRR {
-				width: 200px;
-				left: 7%;
-				bottom: 31.5%;
-			}
+      .LRvsRR {
+        width: 200px;
+        left: 7%;
+        bottom: 31.5%;
+      }
 
-			.videoBtn {
-				width: 200px;
-				left: 7%;
-				bottom: 40%;
-			}
+      .videoBtn {
+        width: 200px;
+        left: 7%;
+        bottom: 40%;
+      }
 
-			.btn.ref,
-			.btn.study {
-				z-index: 999;
-				bottom: 0;
-			}
-		</style>
-	</head>
+      .btn.ref,
+      .btn.study {
+        z-index: 999;
+        bottom: 0;
+      }
+    </style>
+  </head>
 
-	<body>
-		<section id="slide" class="slide">
-			<ul class="steps">
-				<li>
-					<span><i></i></span>
-				</li>
-				<li>
-					<span><i></i></span>
-				</li>
-				<li>
-					<span>
-						<i></i>
-					</span>
-					<a
-						class="btn how-neffy-sprays return"
-						data-slide="28-How-To-Use-Instructions-Click-And-Spray-Video"></a>
-				</li>
-			</ul>
+  <body>
+    <section id="slide" class="slide">
+      <ul class="steps">
+        <li>
+          <span><i></i></span>
+        </li>
+        <li>
+          <span><i></i></span>
+        </li>
+        <li>
+          <span>
+            <i></i>
+          </span>
+          <a
+            class="btn how-neffy-sprays return"
+            data-slide="28-How-To-Use-Instructions-Click-And-Spray-Video"
+          ></a>
+        </li>
+      </ul>
 
-			<span
-				class="btn LRvsRR return"
-				data-slide="26-How-To-Use-Instructions-LRvsRR"></span>
-			<span
-				class="btn videoBtn return"
-				data-slide="27-How-To-Use-Instructions-Video"></span>
+      <span
+        class="btn LRvsRR return"
+        data-slide="26-How-To-Use-Instructions-LRvsRR"
+      ></span>
+      <span
+        class="btn videoBtn return"
+        data-slide="27-How-To-Use-Instructions-Video"
+      ></span>
 
-			<div class="overlay">
-				<div class="content"><span class="close"></span></div>
-			</div>
-		</section>
-		<div id="fragment"></div>
-		<script type="text/javascript" src="./shared/js/jquery.min.js"></script>
-		<script type="text/javascript" src="./shared/js/touchy.js"></script>
-		<script type="text/javascript" src="./shared/js/script.js"></script>
-		<script
-			type="text/javascript"
-			src="./shared/js/veeva-library.js"></script>
-		<script>
-			$(".steps li span").on("tap", function (e) {
-				e.stopImmediatePropagation();
-				$(this).parent().toggleClass("active");
-			});
-		</script>
-	</body>
+      <div class="overlay">
+        <div class="content"><span class="close"></span></div>
+      </div>
+    </section>
+    <div id="fragment"></div>
+    <script type="text/javascript" src="./shared/js/jquery.min.js"></script>
+    <script type="text/javascript" src="./shared/js/touchy.js"></script>
+    <script type="text/javascript" src="./shared/js/script.js"></script>
+    <script type="text/javascript" src="./shared/js/veeva-library.js"></script>
+    <script>
+      $(".steps li span").on("tap", function (e) {
+        e.stopImmediatePropagation();
+        $(this).parent().toggleClass("active");
+      });
+    </script>
+  </body>
 </html>

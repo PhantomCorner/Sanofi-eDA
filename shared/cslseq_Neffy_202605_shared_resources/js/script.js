@@ -40,6 +40,7 @@ var topLevelNavigation = [
 		"CSLSEQ_Neffy_202605_23-How-To-Use-Dosage",
 		"CSLSEQ_Neffy_202605_24-How-To-Use-Instructions",
 		"CSLSEQ_Neffy_202605_29-Summary",
+		"CSLSEQ_Neffy_202605_31-PI",
 	],
 	popups = [
 		"CSLSEQ_Neffy_202605_01-Landing-Page-Refs",
@@ -434,6 +435,9 @@ slide.on("swipeleft swiperight", function (e) {
 		!$(this).hasClass("mode-popup") &&
 		!$(e.target).hasClass("swiper-no-swiping", "btn")
 	) {
+		if (navigation.indexOf(filename) === -1) {
+			return;
+		}
 		const index = getNavigationIndex(e.type === "swipeleft");
 		HealthyController.navigate(navigation[index], null);
 	}

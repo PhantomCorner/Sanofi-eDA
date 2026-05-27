@@ -29,5 +29,8 @@ Thumbs.db
 .env.*.local
 
 
-# *.mp4
+*.mp4
 # shared/cslseq_Neffy_202605_shared_resources/js/veeva-library.js
+
+# local large media
+slides/CSLSEQ_Neffy_202605_08-Neffy-Mechanism-Of-Action/video/CSNE37517W 9.mp4
