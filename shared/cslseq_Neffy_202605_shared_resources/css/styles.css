@@ -521,6 +521,7 @@ body {
   display: none;
 }
 .submenu-wrapper .toggle {
+
   width: 100%;
   padding-top: 20%;
   height: initial;
@@ -571,6 +572,7 @@ body {
   .main-menu .submenu {
     font-size: 0.9rem;
     line-height: 1.2em;
+    /* max-height: 10vh; */
   }
   .main-menu .submenu > li {
     padding: 20px 15px;
