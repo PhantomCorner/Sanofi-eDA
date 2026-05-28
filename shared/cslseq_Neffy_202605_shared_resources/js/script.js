@@ -71,7 +71,19 @@ var topLevelNavigation = [
 		"CSLSEQ_Neffy_202605_34-PI-School-Requirements",
 		"CSLSEQ_Neffy_202605_35-PI-ASCIA-Action-Plan",
 	],
-	navigationOverrides = {},
+	// for pages not in main navigation flow, override prev/next page
+	navigationOverrides = {
+		"CSLSEQ_Neffy_202605_08-Neffy-Intravail-Tech": {
+			prev: "CSLSEQ_Neffy_202605_07-Neffy-Reliable-Device",
+			next: "CSLSEQ_Neffy_202605_10-Efficacy-RWE",
+		},
+	
+		"CSLSEQ_Neffy_202605_15-Efficacy-Oral-Food-Challenge": {
+			prev: "CSLSEQ_Neffy_202605_10-Efficacy-RWE",
+			next: "CSLSEQ_Neffy_202605_18-Safety",
+		},
+	},
+ 
 	materials = [];
 
 //close popup
@@ -435,9 +447,9 @@ slide.on("swipeleft swiperight", function (e) {
 		!$(this).hasClass("mode-popup") &&
 		!$(e.target).hasClass("swiper-no-swiping", "btn")
 	) {
-		if (navigation.indexOf(filename) === -1) {
-			return;
-		}
+		// if (navigation.indexOf(filename) === -1) {
+		// 	return;
+		// }
 		const index = getNavigationIndex(e.type === "swipeleft");
 		HealthyController.navigate(navigation[index], null);
 	}
