@@ -36,7 +36,7 @@ $color-gray-light: #9b9596;
 %debug {
 	border-left: 1px solid white;
 	border-right: 1px solid white;
-	background-color: rgba(magenta, 0.5);
+	background-color: rgba(magenta, 0.2);
 	&.disabled {
 	  background-color: rgba(grey, 0);
 	}
@@ -617,26 +617,21 @@ body {
 		visibility: visible;
 	}
 	> li {
-		width: 12.5%;
+		width: 11%;
 		height: 100%;
 		position: relative;
 		z-index: 5;
+		margin-left: 0.3%;
 		@extend %debug;
 		&:first-child {
-			width: 5.7%;
+			width: 5%;
 			margin-left: 5%;
 		}
-		&:nth-child(2) {
-			// width: 14%;
-		}
-		&:nth-child(9) {
+		
+		&:nth-child(7) {
+			margin-left: 22%;
 			width: 6%;
 		}
-
-		&:nth-child(10) {
-			width: 6%;
-		}
-
 		&.disabled {
 			background-color: rgba(white, 0.5);
 		}
@@ -930,8 +925,8 @@ input {
 
 .close,
 .back {
-	top: 10%;
-	right: 7.5%;
+    top: 3%;
+    right: 6%;
 }
 
 .back {
@@ -1028,8 +1023,8 @@ input {
 // Back mode
 .bk-mode {
 	.back {
-		top: 22px;
-		right: 15px;
+		top: 3%;
+		right: 5.5%;
 		z-index: 1;
 	}
 }

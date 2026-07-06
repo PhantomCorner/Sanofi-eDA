@@ -14,7 +14,7 @@ const gulp = require("gulp"),
   rename = require("gulp-rename"),
   workdir = "./",
   slides = "./slides",
-  sharedFolderName = "cslseq_Neffy_202605_shared_resources",
+  sharedFolderName = "CSLESQ_Cationorm_202607_Shared_Resources",
   shared = "./shared/" + sharedFolderName,
   outdir = "./zips/";
 
