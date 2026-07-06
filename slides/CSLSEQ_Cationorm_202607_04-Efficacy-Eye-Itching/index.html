@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta
+      id="viewport"
+      name="viewport"
+      content="width=device-width, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>CSL Seqirus | Neffy</title>
+    <link rel="stylesheet" type="text/css" href="./shared/css/styles.css" />
+    <style>
+      .btn {
+        width: 21%;
+        height: 10.5%;
+      }
+      .btn.bt1 {
+        left: 6.5%;
+        bottom: 15%;
+      }
+      .btn.bt2 {
+        left: 28.5%;
+        bottom: 15%;
+      }
+      .btn.bt3 {
+        left: 50.5%;
+        bottom: 15%;
+      }
+      .corneal-healing {
+        width: 21%;
+        height: 7.5%;
+        right: 6.5%;
+        bottom: 18.5%;
+      }
+      .btn.ref,
+      .btn.study {
+        z-index: 999;
+        bottom: 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <section id="slide" class="slide">
+      <div class="overlay">
+        <div class="content">
+          <span class="close"></span>
+        </div>
+      </div>
+      <span class="btn bt1" data-slide="04-Efficacy-Landing-Page"></span>
+      <span class="btn bt2" data-slide="04-Efficacy-Eye-Dryness"></span>
+      <span class="btn bt3" data-slide="04-Efficacy-Eye-Itching"></span>
+      <span
+        class="btn corneal-healing"
+        data-slide="04-Efficacy-Corneal-Healing"
+      ></span>
+    </section>
+    <div id="fragment"></div>
+    <script type="text/javascript" src="./shared/js/jquery.min.js"></script>
+    <script type="text/javascript" src="./shared/js/touchy.js"></script>
+    <script type="text/javascript" src="./shared/js/script.js"></script>
+    <script type="text/javascript" src="./shared/js/veeva-library.js"></script>
+  </body>
+</html>
