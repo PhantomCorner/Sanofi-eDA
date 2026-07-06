@@ -814,8 +814,8 @@ input {
   background-image: none;
 }
 
-.mode-popup .main-menu > li:nth-child(10) {
-  pointer-events: none;
+.mode-popup .main-menu {
+  display: none;
 }
 .mode-popup .back,
 .mode-popup .back-default,

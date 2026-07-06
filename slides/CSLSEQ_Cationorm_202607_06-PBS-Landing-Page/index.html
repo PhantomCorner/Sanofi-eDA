@@ -12,36 +12,31 @@
     <title>CSL Seqirus | Neffy</title>
     <link rel="stylesheet" type="text/css" href="./shared/css/styles.css" />
     <style>
-      .email-consent {
-        width: 20%;
-        height: 8%;
-        left: 8%;
-        bottom: 24%;
+      .btn {
+        width: 21%;
+        height: 7.5%;
+      }
+      .btn.bt1 {
+        right: 6.5%;
+        bottom: 12.5%;
       }
 
-      .neffy-in-school {
-        width: 20%;
-        height: 8%;
-        left: 29%;
-        bottom: 24%;
-      }
-      .report-url {
-        width: 22%;
-        height: 4%;
-        left: 55%;
-        top: 27%;
-      }
-      .return {
-        display: none;
+      .btn.ref,
+      .btn.study {
+        z-index: 999;
+        bottom: 0;
       }
     </style>
   </head>
 
   <body>
-    <section id="slide" class="slide no-ref">
+    <section id="slide" class="slide">
       <div class="overlay">
-        <div class="content"></div>
+        <div class="content">
+          <span class="close"></span>
+        </div>
       </div>
+      <span class="btn bt1" data-slide="06-PBS-Prescribing"></span>
     </section>
     <div id="fragment"></div>
     <script type="text/javascript" src="./shared/js/jquery.min.js"></script>
