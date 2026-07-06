@@ -73,15 +73,15 @@ var topLevelNavigation = [
 	],
 	// for pages not in main navigation flow, override prev/next page
 	navigationOverrides = {
-		"CSLSEQ_Neffy_202605_08-Neffy-Intravail-Tech": {
-			prev: "CSLSEQ_Neffy_202605_07-Neffy-Reliable-Device",
-			next: "CSLSEQ_Neffy_202605_10-Efficacy-RWE",
-		},
+		// "CSLSEQ_Neffy_202605_08-Neffy-Intravail-Tech": {
+		// 	prev: "CSLSEQ_Neffy_202605_07-Neffy-Reliable-Device",
+		// 	next: "CSLSEQ_Neffy_202605_10-Efficacy-RWE",
+		// },
 	
-		"CSLSEQ_Neffy_202605_15-Efficacy-Oral-Food-Challenge": {
-			prev: "CSLSEQ_Neffy_202605_10-Efficacy-RWE",
-			next: "CSLSEQ_Neffy_202605_18-Safety",
-		},
+		// "CSLSEQ_Neffy_202605_15-Efficacy-Oral-Food-Challenge": {
+		// 	prev: "CSLSEQ_Neffy_202605_10-Efficacy-RWE",
+		// 	next: "CSLSEQ_Neffy_202605_18-Safety",
+		// },
 	},
  
 	materials = [];
