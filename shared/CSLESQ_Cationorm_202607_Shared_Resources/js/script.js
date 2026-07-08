@@ -57,6 +57,7 @@ var topLevelNavigation = [
     "CSLSEQ_Cationorm_202607_07-PI-Patient-Satisfaction",
     "CSLSEQ_Cationorm_202607_07-PI-Selected-Products",
     "CSLSEQ_Cationorm_202607_07-PI-Video",
+    "CSLSEQ_Cationorm_202607_07-PI-Single",
   ],
   // for pages not in main navigation flow, override prev/next page
   navigationOverrides = {
