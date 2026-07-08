@@ -33,11 +33,14 @@ var topLevelNavigation = [
     "CSLSEQ_Cationorm_202607_02-DED-Landing-Page",
     "CSLSEQ_Cationorm_202607_03-MOA-Landing-Page",
     "CSLSEQ_Cationorm_202607_04-Efficacy-Landing-Page",
+    "CSLSEQ_Cationorm_202607_04-Efficacy-Eye-Dryness",
+    "CSLSEQ_Cationorm_202607_04-Efficacy-Eye-Itching",
     "CSLSEQ_Cationorm_202607_05-Summary-Landing-Page",
     "CSLSEQ_Cationorm_202607_06-PBS-Landing-Page",
     "CSLSEQ_Cationorm_202607_07-PI",
   ],
   popups = [
+    "CSLSEQ_Cationorm_202607_01-Landing-Page-Refs",
     "CSLSEQ_Cationorm_202607_02-Landing-Page-Refs",
     "CSLSEQ_Cationorm_202607_02-DED-Landing-Page-Refs",
     "CSLSEQ_Cationorm_202607_02-DED-Risk-Factors",
@@ -45,9 +48,34 @@ var topLevelNavigation = [
     "CSLSEQ_Cationorm_202607_03-MOA-Landing-Page-Refs",
     "CSLSEQ_Cationorm_202607_03-MOA-Positive-Charge",
     "CSLSEQ_Cationorm_202607_03-MOA-How-Cationorm-Works",
+    "CSLSEQ_Cationorm_202607_04-Efficacy-Landing-Page-Refs",
+
+    "CSLSEQ_Cationorm_202607_05-Summary-Landing-Page-Refs",
+    "CSLSEQ_Cationorm_202607_06-PBS-Landing-Page-Refs",
+    "CSLSEQ_Cationorm_202607_07-PI-Toolbox",
+    "CSLSEQ_Cationorm_202607_07-PI-Composition",
+    "CSLSEQ_Cationorm_202607_07-PI-Patient-Satisfaction",
+    "CSLSEQ_Cationorm_202607_07-PI-Selected-Products",
+    "CSLSEQ_Cationorm_202607_07-PI-Video",
   ],
   // for pages not in main navigation flow, override prev/next page
   navigationOverrides = {
+    "CSLSEQ_Cationorm_202607_04-Efficacy-Corneal-Healing": {
+      prev: "CSLSEQ_Cationorm_202607_04-Efficacy-Eye-Itching",
+      next: "CSLSEQ_Cationorm_202607_05-Summary-Landing-Page",
+    },
+    "CSLSEQ_Cationorm_202607_06-PBS-Prescribing": {
+      prev: "CSLSEQ_Cationorm_202607_06-PBS-Landing-Page",
+      next: "CSLSEQ_Cationorm_202607_07-PI",
+    },
+    "CSLSEQ_Cationorm_202607_04-Efficacy-Eye-Dryness": {
+      prev: "CSLSEQ_Cationorm_202607_04-Efficacy-Landing-Page",
+      next: "CSLSEQ_Cationorm_202607_04-Efficacy-Eye-Itching",
+    },
+    "CSLSEQ_Cationorm_202607_04-Efficacy-Eye-Itching": {
+      prev: "CSLSEQ_Cationorm_202607_04-Efficacy-Eye-Dryness",
+      next: "CSLSEQ_Cationorm_202607_05-Summary-Landing-Page",
+    },
     // "CSLSEQ_Cationorm_202607_08-Neffy-Intravail-Tech": {
     // 	prev: "CSLSEQ_Cationorm_202607_03-MOA-Landing-Page",
     // 	next: "CSLSEQ_Cationorm_202607_04-Efficacy-Landing-Page",
@@ -187,7 +215,7 @@ function handleNavigation() {
     e.stopPropagation();
     const targetSlide = $(this).attr("data-slide");
     if (targetSlide) {
-      HealthyController.navigate(projectprefix + targetSlide, null);
+      HealthyController.navigate(targetSlide, null);
     }
   });
 
@@ -277,9 +305,28 @@ function goToSlide(btn, url, presentation) {
   var el = $(btn);
   el.on("tap", function () {
     if (!overlay.hasClass("show") && !$(btn).hasClass("disabled")) {
-      HealthyController.navigate(projectprefix + url, presentation);
+      HealthyController.navigate(url, presentation);
     }
   });
+}
+
+function getRefSlideUrl() {
+  // sharing ref pages
+  var sectionMatch = filename.match(/^CSLSEQ_Cationorm_202607_(\d{2})-/);
+  var sectionMap = {
+    "01": "01-Landing-Page-Refs",
+    "02": "02-DED-Landing-Page-Refs",
+    "03": "03-MOA-Landing-Page-Refs",
+    "04": "04-Efficacy-Landing-Page-Refs",
+    "05": "05-Summary-Landing-Page-Refs",
+    "06": "06-PBS-Landing-Page-Refs",
+  };
+
+  if (sectionMatch && sectionMap[sectionMatch[1]]) {
+    return sectionMap[sectionMatch[1]];
+  }
+
+  return filename.replace(projectprefix, "") + "-Refs";
 }
 
 slide.on("tap", "[data-slide]", function () {
@@ -287,7 +334,7 @@ slide.on("tap", "[data-slide]", function () {
     url = $this.data("slide");
   switch (url) {
     case "ref":
-      url = filename.replace(projectprefix, "") + "-Refs";
+      url = getRefSlideUrl();
       break;
     case "study":
       url = "09-Advocate-Study";
@@ -297,7 +344,7 @@ slide.on("tap", "[data-slide]", function () {
   $this.hasClass("return") || $this.parent().hasClass("secondary-nav")
     ? getSetNavHistory(false)
     : null;
-  HealthyController.navigate(projectprefix + url);
+  HealthyController.navigate(url);
 });
 
 /*slide.find('.slide-toggle').on('tap', function() {
@@ -462,16 +509,20 @@ HealthyController = {
     HealthyController.saveSessionData(storedSessionData);
   },
   navigate: function (url, presentation) {
+    var targetUrl =
+      typeof url === "string" && url.indexOf(projectprefix) === 0
+        ? url
+        : projectprefix + url;
+
     if (is_uiwebview) {
       if (presentation) {
         document.location =
-          "veeva:gotoSlide(" + url + ".zip, " + presentation + ")";
+          "veeva:gotoSlide(" + targetUrl + ".zip, " + presentation + ")";
       } else {
-        document.location = "veeva:gotoSlide(" + url + ".zip)";
+        document.location = "veeva:gotoSlide(" + targetUrl + ".zip)";
       }
     } else {
-      //  console.log(url);
-      document.location = "../" + url + "/index.html";
+      document.location = "../" + targetUrl + "/index.html";
     }
   },
 };

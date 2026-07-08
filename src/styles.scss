@@ -645,7 +645,7 @@ body {
 
 // No ref
 .no-ref {
-  .main-menu > li:nth-child(10) {
+  .main-menu > li:nth-child(8) {
     @extend %disable-ref;
     pointer-events: none;
   }
@@ -978,6 +978,7 @@ input {
     right: 0;
     min-width: inherit;
     bottom: auto;
+    display: none;
   }
 }
 

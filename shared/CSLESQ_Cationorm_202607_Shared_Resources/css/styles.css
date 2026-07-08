@@ -39,10 +39,10 @@
   background-color: rgba(128, 128, 128, 0);
 }
 
-.no-ref .main-menu > li:nth-child(10) {
+.no-ref .main-menu > li:nth-child(8) {
   position: relative;
 }
-.no-ref .main-menu > li:nth-child(10)::after {
+.no-ref .main-menu > li:nth-child(8)::after {
   content: "";
   position: absolute;
   top: 0;
@@ -523,7 +523,7 @@ body {
   height: 100%;
 }
 
-.no-ref .main-menu > li:nth-child(10) {
+.no-ref .main-menu > li:nth-child(8) {
   pointer-events: none;
 }
 
@@ -800,6 +800,7 @@ input {
   right: 0;
   min-width: inherit;
   bottom: auto;
+  display: none;
 }
 
 .link {
