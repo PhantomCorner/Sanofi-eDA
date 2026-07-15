@@ -1,0 +1,23 @@
+.references {
+    position: absolute;
+    right: 5%;
+    bottom: 15%;
+    width: 12%;
+    height: 6%;
+}
+.asthma-moa-steps {
+    position: absolute;
+    display: flex;
+    bottom: 14.5%;
+    left: 0;
+    width: 100%;
+    height: 5%;
+}
+
+.asthma-moa-steps div {
+    width: 5%;
+}
+
+.asthma-moa-steps div:nth-child(1) {
+    margin-left: 14.5%;
+}

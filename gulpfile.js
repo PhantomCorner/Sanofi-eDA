@@ -6,15 +6,13 @@ const gulp = require("gulp"),
   filter = require("gulp-filter"),
   zip = require("gulp-zip"),
   replace = require("gulp-string-replace"),
-  foreach = require("gulp-foreach"),
   path = require("path"),
-  print = require("gulp-print").default,
   tinypng = require("gulp-tinypng-compress"),
   imageResize = require("gulp-image-resize"),
   rename = require("gulp-rename"),
   workdir = "./",
   slides = "./slides",
-  sharedFolderName = "CSLESQ_Cationorm_202607_Shared_Resources",
+  sharedFolderName = "Sanofi-Shared-Assets-2026",
   shared = "./shared/" + sharedFolderName,
   outdir = "./zips/";
 
@@ -52,7 +50,7 @@ gulp.task("tinypng", function (done) {
         sigFile: ".tinypng-sigs",
         log: true,
         sameDest: true,
-      })
+      }),
     )
     .pipe(gulp.dest("./slides"));
   done();
@@ -68,12 +66,12 @@ function resize(done) {
           basename: "thumb",
           extname: ".png",
         };
-      })
+      }),
     )
     .pipe(
       imageResize({
         width: 200,
-      })
+      }),
     )
     .pipe(gulp.dest("./slides"))
     .on("end", function () {
@@ -81,65 +79,9 @@ function resize(done) {
       done();
     });
 }
-
-function filename(done) {
-  //replace
-  return gulp
-    .src("./slides/**/index.html")
-    .pipe(
-      foreach(function (stream, file) {
-        var filename = file.path.split("/");
-        var fn = filename[filename.length - 2];
-        log(fn);
-        return (
-          stream
-            // .pipe(replace('<div id="fragment"></div>',
-            //  '<div id="fragment"></div>\n<script type="text/javascript">var filename = '+fn+';</script>' ));
-            .pipe(replace("var filename = ;", "var filename = '" + fn + "';"))
-        );
-        // .pipe(replace('var filename = \''+fn+'\';',
-        // 'var filename = ;'))
-      })
-    )
-    .pipe(gulp.dest("./slides"))
-    .on("end", function () {
-      log("done default");
-      done();
-    });
-}
-
-gulp.task("image-generator", function () {
-  var imageKeyPattern = /-\$a1.*$/;
-  return gulp
-    .src("images/**/*$a1*.*")
-    .pipe(
-      foreach(function (stream, file) {
-        var size = getDimensionsFromPath(file.path);
-        return stream.pipe(
-          responsive({
-            "**/*$a1*.*": [
-              {
-                width: size.width * 2,
-                skipOnEnlargement: true,
-                rename: function (opt) {
-                  opt.basename = opt.basename.replace(
-                    imageKeyPattern,
-                    "-extralarge@2x"
-                  );
-                  opt.dirname = "";
-                  return opt;
-                },
-              },
-            ],
-          })
-        );
-      })
-    )
-    .pipe(gulp.dest("imagesGenerated/"));
-});
 
 function newStructureZip(folder, cb) {
-  const f = filter(["**/*.js"], {restore: true});
+  const f = filter(["**/*.js"], { restore: true });
   log("zip " + folder);
   return gulp
     .src([folder + "/**", "!" + folder + "/shared/**"])
@@ -156,9 +98,9 @@ function newStructureZip(folder, cb) {
 
 function oldStructureZip(folder, cb) {
   log("zip old structure" + folder);
-  const f = filter(["**/*.js"], {restore: true});
+  const f = filter(["**/*.js"], { restore: true });
   return gulp
-    .src(folder + "/**", {base: workdir})
+    .src(folder + "/**", { base: workdir })
     .pipe(f)
     .pipe(replace("is_uiwebview = false", "is_uiwebview = true"))
     .pipe(f.restore)
@@ -203,4 +145,3 @@ function zipping(done) {
 gulp.task("pack", gulp.series(clean, zipping));
 
 exports.resize = resize;
-exports.filename = filename;

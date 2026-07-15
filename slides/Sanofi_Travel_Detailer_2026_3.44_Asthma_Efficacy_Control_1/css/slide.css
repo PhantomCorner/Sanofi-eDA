@@ -1,0 +1,15 @@
+.references {
+    display: none;
+}
+.control-steps {
+    position: absolute;
+    display: flex;
+    justify-content: flex-end;
+    top: 13.5%;
+    right: 5%;
+    width: 100%;
+    height: 5%;
+}
+.control-steps div {
+    width: 4%;
+}

@@ -1,0 +1,21 @@
+.airways {
+    position: absolute;
+    bottom: 26%;
+    left: 17%;
+    width: 7%;
+    height: 10%;
+}
+.exacerbations {
+    position: absolute;
+    bottom: 26%;
+    left: 47%;
+    width: 7%;
+    height: 10%;
+}
+.control {
+    position: absolute;
+    bottom: 26%;
+    left: 77%;
+    width: 7%;
+    height: 10%;
+}
